@@ -4,9 +4,9 @@ Strictly read-only empirical studies across on-chain DeFi/MEV, prediction market
 
 ## Research Index
 
-| # | Topic | Article | Evidence (`data/tracks/`) | Scripts & Figures |
-|---|---|---|---|---|
-| 01 | On-chain DEX arbitrage, multi-chain lending liquidations, and live CEX–DEX spreads | [Substack](https://osef3.substack.com/p/chasing-uncontested-on-chain-edge) · [Markdown](./articles/01_onchain_mev_liquidations.md) | `04a`–`10` ([`DATA_MANIFEST.sha256`](./data/DATA_MANIFEST.sha256)) | [`generate_article1_charts.py`](./scripts/generate_article1_charts.py), [`generate_article1_tables.py`](./scripts/generate_article1_tables.py), [`figures/`](./figures/) |
+| # | Topic | Read | Reproducibility |
+|---|---|---|---|
+| 01 | On-chain MEV, lending liquidations & live CEX–DEX | [Substack](https://osef3.substack.com/p/chasing-uncontested-on-chain-edge) · [Markdown](./articles/01_onchain_mev_liquidations.md) | [Data (`04a`–`10`)](./data/tracks/) · [Charts](./scripts/generate_article1_charts.py) · [Tables](./scripts/generate_article1_tables.py) · [Figures](./figures/) |
 
 *Additional studies (US-regulated prediction markets, forensic measurement methodology, and event-driven equities) will be added here as they are published.*
 
