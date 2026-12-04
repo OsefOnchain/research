@@ -1,0 +1,54 @@
+{
+  "classification": "Exploratory forensic audit summaries supporting Article 1 figures",
+  "eth_fluid_traces": {
+    "bribes_eth": [
+      8.48,
+      2.74,
+      7.39
+    ],
+    "bribes_usd_k": [
+      26.4,
+      8.5,
+      23.0
+    ],
+    "top_retention_eth": 0.025,
+    "top_retention_usd": 78,
+    "top_retention_pct": 0.3,
+    "qualifying_after_weth_deduct": 59,
+    "atomic_active_days": 13,
+    "single_selloff_share_pct": 84.8
+  },
+  "base_revert_exploratory_20blk": {
+    "lt1_pct": 2.7,
+    "1to5_pct": 8.9,
+    "5to25_pct_range": [
+      121.0,
+      139.0
+    ],
+    "gt25_pct": 6.0,
+    "winning_net_83d_usd": {
+      "lt1": 19206,
+      "1to5": 9357,
+      "5to25": 27069,
+      "gt25": 299754
+    }
+  },
+  "test6_self_impact": {
+    "pool": "arb_AAVE_uv3",
+    "pool_tvl_k_usd": 162.6,
+    "usdc_k": 56.7,
+    "aave_tokens": 1115,
+    "volume_48h_usd": 136076,
+    "swaps_48h": 1469,
+    "profitable_sell_aave_swaps": 570,
+    "profitable_sell_aave_usd_48h": 263.89,
+    "gross_48h_range_usd": [
+      10.46,
+      130.66
+    ],
+    "gross_per_day_range_usd": [
+      5,
+      65
+    ]
+  }
+}

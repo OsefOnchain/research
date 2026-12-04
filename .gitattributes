@@ -1,0 +1,5 @@
+data/tracks/** -text
+data/governance/** -text
+data/*.json -text
+data/*.csv -text
+data/DATA_MANIFEST.sha256 text eol=lf

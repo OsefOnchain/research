@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite
+*.sqlite*
+*.db
+*.tar.gz
+*.tgz
+*.zip
+.env
+.env.*
+out/
+tmp/
+_archives/
+*.log

@@ -1,0 +1,1361 @@
+{
+  "prereg_sha256": "d1a2281857448a52491c21db68bc5142f1baa4380faf12269610b655cd4ee9ba",
+  "runner_sha256": "fc2f4a9d0cb32f22200adea8bd0dbcd5614223423d2f0f26b30d972e938a0810",
+  "b_denim": 53556127,
+  "ts_denim": 1793901601,
+  "post_denim_days": 17.249988425925928,
+  "n1": {
+    "slices": {
+      "<$1": {
+        "label": "<$1",
+        "n_total": 56,
+        "n_resolved": 56,
+        "coverage": 1.0,
+        "tot_net_usd": 5241.1584912461,
+        "tot_net_mo": 9115.064361496412,
+        "tot_gas_usd": 26.53412903878165,
+        "med_delay_blocks": 7.0,
+        "p75_delay_blocks": 212,
+        "p90_delay_blocks": 258,
+        "n_ge1": 44,
+        "share_ge1": 0.7857142857142857,
+        "net_ge1_mo": 8926.355509119918,
+        "n_ge2": 42,
+        "share_ge2": 0.75,
+        "net_ge2_usd": 5110.68072874998,
+        "net_ge2_mo": 8888.146361423984,
+        "share_net_ge2": 0.9751051675475856,
+        "n_ge5": 33,
+        "share_ge5": 0.5892857142857143,
+        "net_ge5_mo": 2110.5610073186376,
+        "op_top3_ge2": 0.9380794170115653,
+        "n_ops_ge2": 13,
+        "top_ops_ge2": [
+          [
+            "0x08ac8991b3ff01d8540109a8e314e7e6abc777fc",
+            4059.752091262357
+          ],
+          [
+            "0x7098ea9621b22def12eaf47a16b6b69351f95349",
+            510.4417618356413
+          ],
+          [
+            "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            224.0305454600244
+          ],
+          [
+            "0x7ea012de84bed9299ef44a68b39849fbdcd23541",
+            158.10541091317978
+          ],
+          [
+            "0x472792cf6cf2c7ee90044e0961752b38ff0f6b44",
+            60.71296825059828
+          ]
+        ],
+        "bins": {
+          "1 (200ms)": 2,
+          "3-4 (0.6-0.8s)": 6,
+          "5-9 (1.0-1.8s)": 9,
+          "0 (0ms)": 12,
+          "50-149 (10-30s)": 5,
+          "2 (400ms)": 3,
+          ">=150 (>=30s)": 19
+        },
+        "bin_net": {
+          "1 (200ms)": 21.970245183978374,
+          "3-4 (0.6-0.8s)": 3605.2389014734013,
+          "5-9 (1.0-1.8s)": 315.4671859227378,
+          "0 (0ms)": 108.50751731214227,
+          "50-149 (10-30s)": 535.6666479281696,
+          "2 (400ms)": 291.87006232801,
+          ">=150 (>=30s)": 362.4379310976614
+        },
+        "triggers": {
+          "oracle_drop": 55,
+          "censored_gt_5000": 1
+        },
+        "top_markets": [
+          [
+            "cbXRP/USDC",
+            28,
+            4500.652947793073
+          ],
+          [
+            "cbBTC/USDC",
+            7,
+            310.6000410830886
+          ],
+          [
+            "cbDOGE/USDC",
+            5,
+            304.10650579203406
+          ],
+          [
+            "cbETH/USDC",
+            7,
+            65.49746306340886
+          ],
+          [
+            "WETH/USDC",
+            8,
+            51.10101161218862
+          ],
+          [
+            "SOL/USDC",
+            1,
+            9.20052190230864
+          ]
+        ]
+      },
+      "$1-$5": {
+        "label": "$1-$5",
+        "n_total": 83,
+        "n_resolved": 83,
+        "coverage": 1.0,
+        "tot_net_usd": 2583.158960968728,
+        "tot_net_mo": 4492.453381162321,
+        "tot_gas_usd": 229.9294092432788,
+        "med_delay_blocks": 0,
+        "p75_delay_blocks": 3,
+        "p90_delay_blocks": 6,
+        "n_ge1": 39,
+        "share_ge1": 0.46987951807228917,
+        "net_ge1_mo": 3509.0879529833924,
+        "n_ge2": 38,
+        "share_ge2": 0.4578313253012048,
+        "net_ge2_usd": 1998.457471086949,
+        "net_ge2_mo": 3475.5805425643543,
+        "share_net_ge2": 0.7736486609161265,
+        "n_ge5": 16,
+        "share_ge5": 0.1927710843373494,
+        "net_ge5_mo": 3055.375971777653,
+        "op_top3_ge2": 0.9272538305576077,
+        "n_ops_ge2": 14,
+        "top_ops_ge2": [
+          [
+            "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            1710.7086484264712
+          ],
+          [
+            "0x07a89ce56670e970df2617c1f6764f989cba324d",
+            80.82571341205052
+          ],
+          [
+            "0x163673001b306fabf220c42f3f3736710063a37d",
+            61.54298343332123
+          ],
+          [
+            "0x490632638389f5e29bed11a35b8cc56726bea895",
+            30.77735976500707
+          ],
+          [
+            "0x5451c4b4ea335bfb71f75316594bb68d26d30917",
+            21.21314442654532
+          ]
+        ],
+        "bins": {
+          "0 (0ms)": 44,
+          "2 (400ms)": 12,
+          "1 (200ms)": 1,
+          "3-4 (0.6-0.8s)": 10,
+          "50-149 (10-30s)": 1,
+          ">=150 (>=30s)": 2,
+          "5-9 (1.0-1.8s)": 13
+        },
+        "bin_net": {
+          "0 (0ms)": 565.4347418180737,
+          "2 (400ms)": 129.34376730002867,
+          "1 (200ms)": 19.26674806370496,
+          "3-4 (0.6-0.8s)": 112.27369878636384,
+          "50-149 (10-30s)": 15.535388555117041,
+          ">=150 (>=30s)": 69.09989736695391,
+          "5-9 (1.0-1.8s)": 1672.2047190784856
+        },
+        "triggers": {
+          "oracle_drop": 82,
+          "state_change": 1
+        },
+        "top_markets": [
+          [
+            "cbBTC/USDC",
+            41,
+            1992.1679297287708
+          ],
+          [
+            "cbETH/USDC",
+            15,
+            259.6400683118927
+          ],
+          [
+            "cbXRP/USDC",
+            12,
+            201.55073976533558
+          ],
+          [
+            "WETH/USDC",
+            5,
+            46.14032536616726
+          ],
+          [
+            "cbDOGE/USDC",
+            3,
+            22.19548200645358
+          ],
+          [
+            "weETH/WETH",
+            1,
+            14.87909006990999
+          ],
+          [
+            "cbADA/USDC",
+            2,
+            14.292864458167875
+          ],
+          [
+            "cbZEC/USDC",
+            1,
+            12.643928939344306
+          ]
+        ]
+      },
+      "<$5": {
+        "label": "<$5 (PRIMARY)",
+        "n_total": 139,
+        "n_resolved": 139,
+        "coverage": 1.0,
+        "tot_net_usd": 7824.317452214828,
+        "tot_net_mo": 13607.517742658732,
+        "tot_gas_usd": 256.4635382820604,
+        "med_delay_blocks": 2,
+        "p75_delay_blocks": 7,
+        "p90_delay_blocks": 212,
+        "n_ge1": 83,
+        "share_ge1": 0.5971223021582733,
+        "net_ge1_mo": 12435.443462103312,
+        "n_ge2": 80,
+        "share_ge2": 0.5755395683453237,
+        "net_ge2_usd": 7109.138199836929,
+        "net_ge2_mo": 12363.72690398834,
+        "share_net_ge2": 0.9085953175154653,
+        "n_ge5": 49,
+        "share_ge5": 0.35251798561151076,
+        "net_ge5_mo": 5165.93697909629,
+        "op_top3_ge2": 0.915010070719079,
+        "n_ops_ge2": 24,
+        "top_ops_ge2": [
+          [
+            "0x08ac8991b3ff01d8540109a8e314e7e6abc777fc",
+            4059.752091262357
+          ],
+          [
+            "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            1934.7391938864957
+          ],
+          [
+            "0x7098ea9621b22def12eaf47a16b6b69351f95349",
+            510.4417618356413
+          ],
+          [
+            "0x7ea012de84bed9299ef44a68b39849fbdcd23541",
+            158.10541091317978
+          ],
+          [
+            "0x07a89ce56670e970df2617c1f6764f989cba324d",
+            80.82571341205052
+          ]
+        ],
+        "bins": {
+          "1 (200ms)": 3,
+          "3-4 (0.6-0.8s)": 16,
+          "5-9 (1.0-1.8s)": 22,
+          "0 (0ms)": 56,
+          "50-149 (10-30s)": 6,
+          "2 (400ms)": 15,
+          ">=150 (>=30s)": 21
+        },
+        "bin_net": {
+          "1 (200ms)": 41.23699324768333,
+          "3-4 (0.6-0.8s)": 3717.512600259765,
+          "5-9 (1.0-1.8s)": 1987.6719050012234,
+          "0 (0ms)": 673.9422591302159,
+          "50-149 (10-30s)": 551.2020364832866,
+          "2 (400ms)": 421.2138296280386,
+          ">=150 (>=30s)": 431.53782846461536
+        },
+        "triggers": {
+          "oracle_drop": 137,
+          "censored_gt_5000": 1,
+          "state_change": 1
+        },
+        "top_markets": [
+          [
+            "cbXRP/USDC",
+            40,
+            4702.203687558409
+          ],
+          [
+            "cbBTC/USDC",
+            48,
+            2302.76797081186
+          ],
+          [
+            "cbDOGE/USDC",
+            8,
+            326.30198779848763
+          ],
+          [
+            "cbETH/USDC",
+            22,
+            325.1375313753016
+          ],
+          [
+            "WETH/USDC",
+            13,
+            97.24133697835589
+          ],
+          [
+            "weETH/WETH",
+            1,
+            14.87909006990999
+          ],
+          [
+            "cbADA/USDC",
+            2,
+            14.292864458167875
+          ],
+          [
+            "cbZEC/USDC",
+            1,
+            12.643928939344306
+          ]
+        ]
+      },
+      "$5-$25": {
+        "label": "$5-$25",
+        "n_total": 205,
+        "n_resolved": 205,
+        "coverage": 1.0,
+        "tot_net_usd": 6433.038660668525,
+        "tot_net_mo": 11187.90082954485,
+        "tot_gas_usd": 2488.4685540975047,
+        "med_delay_blocks": 0,
+        "p75_delay_blocks": 0,
+        "p90_delay_blocks": 0,
+        "n_ge1": 19,
+        "share_ge1": 0.09268292682926829,
+        "net_ge1_mo": 2422.021082656718,
+        "n_ge2": 18,
+        "share_ge2": 0.08780487804878048,
+        "net_ge2_usd": 1359.5794733929627,
+        "net_ge2_mo": 2364.4876271619605,
+        "share_net_ge2": 0.21134327727663219,
+        "n_ge5": 3,
+        "share_ge5": 0.014634146341463415,
+        "net_ge5_mo": 1088.8527212685774,
+        "op_top3_ge2": 0.8332391986762904,
+        "n_ops_ge2": 10,
+        "top_ops_ge2": [
+          [
+            "0xa00003b2e58e808bcb536041045a5d0f7750c777",
+            611.8763555196891
+          ],
+          [
+            "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            268.1733132172235
+          ],
+          [
+            "0x5451c4b4ea335bfb71f75316594bb68d26d30917",
+            252.8052422097724
+          ],
+          [
+            "0x1a981d3318120fbb80412ff2cd36b38c13fd6ddb",
+            102.36722598481416
+          ],
+          [
+            "0x2352a1fca90182509dca9c12b2cad582a38e8b82",
+            54.98731083449613
+          ]
+        ],
+        "bins": {
+          "0 (0ms)": 186,
+          "2 (400ms)": 6,
+          "3-4 (0.6-0.8s)": 9,
+          ">=150 (>=30s)": 1,
+          "1 (200ms)": 1,
+          "5-9 (1.0-1.8s)": 2
+        },
+        "bin_net": {
+          "0 (0ms)": 5040.377472562625,
+          "2 (400ms)": 355.981661553421,
+          "3-4 (0.6-0.8s)": 377.50791719217796,
+          ">=150 (>=30s)": 14.213539127674665,
+          "1 (200ms)": 33.081714712936325,
+          "5-9 (1.0-1.8s)": 611.8763555196891
+        },
+        "triggers": {
+          "oracle_drop": 202,
+          "interest_accrual": 3
+        },
+        "top_markets": [
+          [
+            "cbBTC/USDC",
+            117,
+            4014.304391381555
+          ],
+          [
+            "cbXRP/USDC",
+            38,
+            1111.8336544793694
+          ],
+          [
+            "cbETH/USDC",
+            30,
+            649.3904167754417
+          ],
+          [
+            "SOL/USDC",
+            3,
+            243.72726524046396
+          ],
+          [
+            "uniBTC/USDC",
+            1,
+            128.28706119746158
+          ],
+          [
+            "yoUSD/USDC",
+            3,
+            105.48751905257829
+          ],
+          [
+            "stkWELL/USDC",
+            1,
+            62.54381484346504
+          ],
+          [
+            "JitoSOL/USDC",
+            4,
+            41.71049250854418
+          ]
+        ]
+      },
+      "<$25": {
+        "label": "<$25 (Max draft)",
+        "n_total": 344,
+        "n_resolved": 344,
+        "coverage": 1.0,
+        "tot_net_usd": 14257.356112883353,
+        "tot_net_mo": 24795.418572203584,
+        "tot_gas_usd": 2744.932092379565,
+        "med_delay_blocks": 0.0,
+        "p75_delay_blocks": 2,
+        "p90_delay_blocks": 7,
+        "n_ge1": 102,
+        "share_ge1": 0.29651162790697677,
+        "net_ge1_mo": 14857.464544760029,
+        "n_ge2": 98,
+        "share_ge2": 0.28488372093023256,
+        "net_ge2_usd": 8468.717673229892,
+        "net_ge2_mo": 14728.2145311503,
+        "share_net_ge2": 0.5939893488090205,
+        "n_ge5": 52,
+        "share_ge5": 0.1511627906976744,
+        "net_ge5_mo": 6254.789700364868,
+        "op_top3_ge2": 0.8117570119991824,
+        "n_ops_ge2": 30,
+        "top_ops_ge2": [
+          [
+            "0x08ac8991b3ff01d8540109a8e314e7e6abc777fc",
+            4059.752091262357
+          ],
+          [
+            "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            2202.9125071037192
+          ],
+          [
+            "0xa00003b2e58e808bcb536041045a5d0f7750c777",
+            611.8763555196891
+          ],
+          [
+            "0x7098ea9621b22def12eaf47a16b6b69351f95349",
+            510.4417618356413
+          ],
+          [
+            "0x5451c4b4ea335bfb71f75316594bb68d26d30917",
+            274.01838663631764
+          ]
+        ],
+        "bins": {
+          "1 (200ms)": 4,
+          "3-4 (0.6-0.8s)": 25,
+          "5-9 (1.0-1.8s)": 24,
+          "0 (0ms)": 242,
+          "50-149 (10-30s)": 6,
+          "2 (400ms)": 21,
+          ">=150 (>=30s)": 22
+        },
+        "bin_net": {
+          "1 (200ms)": 74.31870796061966,
+          "3-4 (0.6-0.8s)": 4095.020517451943,
+          "5-9 (1.0-1.8s)": 2599.548260520912,
+          "0 (0ms)": 5714.319731692836,
+          "50-149 (10-30s)": 551.2020364832866,
+          "2 (400ms)": 777.1954911814595,
+          ">=150 (>=30s)": 445.75136759229
+        },
+        "triggers": {
+          "oracle_drop": 339,
+          "censored_gt_5000": 1,
+          "state_change": 1,
+          "interest_accrual": 3
+        },
+        "top_markets": [
+          [
+            "cbBTC/USDC",
+            165,
+            6317.072362193411
+          ],
+          [
+            "cbXRP/USDC",
+            78,
+            5814.03734203778
+          ],
+          [
+            "cbETH/USDC",
+            52,
+            974.5279481507432
+          ],
+          [
+            "cbDOGE/USDC",
+            11,
+            355.1254469515188
+          ],
+          [
+            "SOL/USDC",
+            4,
+            252.92778714277262
+          ],
+          [
+            "uniBTC/USDC",
+            1,
+            128.28706119746158
+          ],
+          [
+            "WETH/USDC",
+            14,
+            105.79171837692626
+          ],
+          [
+            "yoUSD/USDC",
+            3,
+            105.48751905257829
+          ]
+        ]
+      },
+      ">$25": {
+        "label": ">$25 (sample 50)",
+        "n_total": 50,
+        "n_resolved": 50,
+        "coverage": 1.0,
+        "tot_net_usd": 16793.65585794175,
+        "tot_net_mo": 29206.377610146686,
+        "tot_gas_usd": 16280.28223454023,
+        "med_delay_blocks": 0.0,
+        "p75_delay_blocks": 0,
+        "p90_delay_blocks": 0,
+        "n_ge1": 2,
+        "share_ge1": 0.04,
+        "net_ge1_mo": 444.94091759590725,
+        "n_ge2": 1,
+        "share_ge2": 0.02,
+        "net_ge2_usd": 24.7510133204131,
+        "net_ge2_mo": 43.045269438929274,
+        "share_net_ge2": 0.0014738311615876242,
+        "n_ge5": 0,
+        "share_ge5": 0.0,
+        "net_ge5_mo": 0.0,
+        "op_top3_ge2": 1.0,
+        "n_ops_ge2": 1,
+        "top_ops_ge2": [
+          [
+            "0x0269e8ee05871f57bae0854eba585eeface59a2a",
+            24.7510133204131
+          ]
+        ],
+        "bins": {
+          "0 (0ms)": 48,
+          "1 (200ms)": 1,
+          "2 (400ms)": 1
+        },
+        "bin_net": {
+          "0 (0ms)": 16537.815001983407,
+          "1 (200ms)": 231.08984263792897,
+          "2 (400ms)": 24.7510133204131
+        },
+        "triggers": {
+          "oracle_drop": 50
+        },
+        "top_markets": [
+          [
+            "cbBTC/USDC",
+            20,
+            5761.21995100285
+          ],
+          [
+            "cbETH/USDC",
+            18,
+            3798.942612300767
+          ],
+          [
+            "cbXRP/USDC",
+            9,
+            3224.2435820135374
+          ],
+          [
+            "WETH/USDC",
+            1,
+            2903.7079292006624
+          ],
+          [
+            "cbHYPE/USDC",
+            1,
+            884.1729958656218
+          ],
+          [
+            "VVV/USDC",
+            1,
+            221.368787558313
+          ]
+        ],
+        "gt25_population_n": 316,
+        "gt25_sampled": true
+      }
+    },
+    "primary_verdict": "FAIL",
+    "primary_fails": [
+      "op_top3=91.5% >= 70% (n=80>=50)"
+    ],
+    "secondary_lt1_verdict": "PASS",
+    "secondary_lt1_fails": [],
+    "secondary_lt25_verdict": "FAIL",
+    "secondary_lt25_fails": [
+      "share(delay>=2)=28.5% < 30%",
+      "op_top3=81.2% >= 70% (n=98>=50)"
+    ],
+    "irm_fallbacks": 0,
+    "spot_checks": [
+      {
+        "tx": "0x168bb4b099dd4f9e0816962bef3b078a7d60f0e5e927ab81312326df850adbf1",
+        "block": 55082085,
+        "gas_usd": 2.7391318418969437,
+        "net_usd": 5.139691158103056,
+        "delay_blocks": 0,
+        "trigger": "oracle_drop",
+        "primary_market": "cbETH/USDC",
+        "pair0": {
+          "market_id": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+          "market_label": "cbETH/USDC",
+          "lltv": 0.77,
+          "oracle": "0x97ff9cbd7e77348b2b8ffbb883bf29452ad18295",
+          "borrower": "0x4c5422da02412a124e112949ca17d4b56dcfab8c",
+          "b_liq": 55082085,
+          "b_first": 55082085,
+          "delay_blocks": 0,
+          "censored_gt": false,
+          "trigger": "oracle_drop",
+          "hf_before": 1.0001642686320453,
+          "hf_first": null,
+          "price_before": "2406447954000000000000000000",
+          "price_first": "2402769402980000000000000000",
+          "borrow_shares_before": "102533187187346",
+          "collateral_before": "57969201440050181",
+          "ts_before": 1794206792,
+          "ts_first": 1794206792
+        }
+      },
+      {
+        "tx": "0x5b4f2850eea76efe56026479cfa28f2926ddea217ea8dcd0fe4a5efd3c926c55",
+        "block": 54922849,
+        "gas_usd": 0.4077835755292796,
+        "net_usd": 9.11444742447072,
+        "delay_blocks": 1,
+        "trigger": "oracle_drop",
+        "primary_market": "cbETH/USDC",
+        "pair0": {
+          "market_id": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+          "market_label": "cbETH/USDC",
+          "lltv": 0.77,
+          "oracle": "0x97ff9cbd7e77348b2b8ffbb883bf29452ad18295",
+          "borrower": "0x265d2d7f70660a8bbc2460611c5d7fdfe3c135f2",
+          "b_liq": 54922849,
+          "b_first": 54922848,
+          "delay_blocks": 1,
+          "censored_gt": false,
+          "trigger": "oracle_drop",
+          "hf_before": 1.0065363826487013,
+          "hf_first": 0.9964672590534549,
+          "price_before": "2473192331020000000000000000",
+          "price_first": "2448451205980000000000000000",
+          "borrow_shares_before": "12582818863334",
+          "collateral_before": "6965678405648967",
+          "ts_before": 1794174945,
+          "ts_first": 1794174945
+        }
+      },
+      {
+        "tx": "0xc5b8744e6fd8b68d7e6854b1f2617f6cac90e0831ba5303720d90e2a055d16e5",
+        "block": 54923104,
+        "gas_usd": 4.565052369115651,
+        "net_usd": 11.41697463088435,
+        "delay_blocks": 2,
+        "trigger": "oracle_drop",
+        "primary_market": "WETH/USDC",
+        "pair0": {
+          "market_id": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+          "market_label": "WETH/USDC",
+          "lltv": 0.86,
+          "oracle": "0xfea2d58cefcb9fcb597723c6bae66ffe4193afe4",
+          "borrower": "0x835e49b585a254a5ce20820438aa0848d6340387",
+          "b_liq": 54923104,
+          "b_first": 54923102,
+          "delay_blocks": 2,
+          "censored_gt": false,
+          "trigger": "oracle_drop",
+          "hf_before": 1.0258107026258283,
+          "hf_first": 0.9971550620940727,
+          "price_before": "2140848364467484019912026559",
+          "price_first": "2081044542209382349989019948",
+          "borrow_shares_before": "19548703530792",
+          "collateral_before": "12428451104589050",
+          "ts_before": 1794174995,
+          "ts_first": 1794174996
+        }
+      },
+      {
+        "tx": "0xdc48705a58db932c8301fb2298c051d76d8357ddcbfd2ca33211daa91dc8fa82",
+        "block": 56699202,
+        "gas_usd": 4.193584524579303,
+        "net_usd": 9.236900475420697,
+        "delay_blocks": 3,
+        "trigger": "oracle_drop",
+        "primary_market": "cbBTC/USDC",
+        "pair0": {
+          "market_id": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+          "market_label": "cbBTC/USDC",
+          "lltv": 0.86,
+          "oracle": "0x663becd10dae6c4a3dcd89f1d76c1174199639b9",
+          "borrower": "0xa56c8bba425c154a9cd3b82718e36818b51aa20b",
+          "b_liq": 56699202,
+          "b_first": 56699199,
+          "delay_blocks": 3,
+          "censored_gt": false,
+          "trigger": "oracle_drop",
+          "hf_before": 1.0011382490236578,
+          "hf_first": 0.9966982537548268,
+          "price_before": "709957000000000000000000000000000000000",
+          "price_first": "706808364587400000000000000000000000000",
+          "borrow_shares_before": "16444864951139",
+          "collateral_before": "30443",
+          "ts_before": 1794530215,
+          "ts_first": 1794530215
+        }
+      },
+      {
+        "tx": "0x6b447b939f53fc02df609c46ca3b16e4f00765ca6e020da9d307bc86e108a328",
+        "block": 54923178,
+        "gas_usd": 0.02497305733676979,
+        "net_usd": 8.47515994266323,
+        "delay_blocks": 239,
+        "trigger": "oracle_drop",
+        "primary_market": "cbXRP/USDC",
+        "pair0": {
+          "market_id": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+          "market_label": "cbXRP/USDC",
+          "lltv": 0.625,
+          "oracle": "0x031b2efc8d70042ac8d9f5c793c4149ec4b60fde",
+          "borrower": "0xb3d4a16ec72ebd65c51842800f1c1cd0eab21472",
+          "b_liq": 54923178,
+          "b_first": 54922939,
+          "delay_blocks": 239,
+          "censored_gt": false,
+          "trigger": "oracle_drop",
+          "hf_before": 1.003337788349313,
+          "hf_first": 0.9853282227211161,
+          "price_before": "1118250000000000000000000000000000000",
+          "price_first": "1098177800000000000000000000000000000",
+          "borrow_shares_before": "3307442809325302",
+          "collateral_before": "4999030459",
+          "ts_before": 1794174963,
+          "ts_first": 1794174963
+        }
+      }
+    ]
+  },
+  "n2": {
+    "subtests": {
+      "N2a_morpho_lt5": {
+        "label": "N2a: base/morpho <$5",
+        "n_pre": 383,
+        "net_pre_usd": 36998.702638377756,
+        "n_pre_ops": 57,
+        "top3_pre": 0.5859858880633128,
+        "n_post": 139,
+        "net_post_usd": 7824.317452214828,
+        "n_post_ops": 41,
+        "top3_post": 0.83137386573485,
+        "n_entrant_ops": 24,
+        "n_entrant_events": 51,
+        "share_entrant_events": 0.3669064748201439,
+        "net_entrant_usd": 790.9108195097817,
+        "share_entrant_net": 0.10108368229434489,
+        "cross_reclassified_ops": 4,
+        "n_strict_entrant_events": 40,
+        "share_strict_entrant_events": 0.28776978417266186,
+        "net_strict_entrant_usd": 679.8946112374495,
+        "share_strict_entrant_net": 0.08689506981148774,
+        "n_post_created_all": 45,
+        "share_ev_post_created_all": 0.3237410071942446,
+        "net_post_created_all": 628.1819033463541,
+        "share_net_post_created_all": 0.080285840545559,
+        "n_post_created_newop": 25,
+        "share_ev_post_created_newop": 0.17985611510791366,
+        "net_post_created_newop": 396.50452581296474,
+        "share_net_post_created_newop": 0.05067592518255075,
+        "verdict": "PASS",
+        "reason": "entrants won 36.7% events / 10.1% net (>=15%)",
+        "top_post_ops": [
+          {
+            "op": "0x08ac8991b3ff01d8540109a8e314e7e6abc777fc",
+            "n_post": 24,
+            "net_post": 4059.752091262357,
+            "share_net": 0.5188634172956728,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 38,
+            "min_block": 50483152
+          },
+          {
+            "op": "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            "n_post": 18,
+            "net_post": 1934.7391938864955,
+            "share_net": 0.24727258392856097,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 47,
+            "min_block": 51354208
+          },
+          {
+            "op": "0x7098ea9621b22def12eaf47a16b6b69351f95349",
+            "n_post": 2,
+            "net_post": 510.4417618356413,
+            "share_net": 0.06523786451061628,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 5,
+            "min_block": 50534668
+          },
+          {
+            "op": "0x7ea012de84bed9299ef44a68b39849fbdcd23541",
+            "n_post": 1,
+            "net_post": 158.10541091317978,
+            "share_net": 0.02020692691455469,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 2,
+            "min_block": 54923114
+          },
+          {
+            "op": "0x074c3b18100173e8cf6e83f6a30216a30a3cddc0",
+            "n_post": 7,
+            "net_post": 147.55419224337035,
+            "share_net": 0.018858410736083082,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 12,
+            "min_block": 54922701
+          },
+          {
+            "op": "0x091e7dd35320835cad8c19f6ef39ddb795a56bdf",
+            "n_post": 11,
+            "net_post": 130.4926910896184,
+            "share_net": 0.016677836998124335,
+            "is_entrant": false,
+            "any_post_created_contract": true,
+            "n_addrs": 13,
+            "min_block": 53069199
+          },
+          {
+            "op": "0x07a89ce56670e970df2617c1f6764f989cba324d",
+            "n_post": 7,
+            "net_post": 80.82571341205052,
+            "share_net": 0.01033006570933177,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 6,
+            "min_block": 54922702
+          },
+          {
+            "op": "0x00e04c4d1d7d9e1b2f960470255a297b95b18dfa",
+            "n_post": 5,
+            "net_post": 70.8111312726331,
+            "share_net": 0.009050135261650025,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 9,
+            "min_block": 53485941
+          }
+        ]
+      },
+      "N2b_morpho_all": {
+        "label": "N2b: base/morpho all",
+        "n_pre": 616,
+        "net_pre_usd": 183572.7752385992,
+        "n_pre_ops": 74,
+        "top3_pre": 0.4905834790755562,
+        "n_post": 660,
+        "net_post_usd": 188075.38896887048,
+        "n_post_ops": 86,
+        "top3_post": 0.36311928072407357,
+        "n_entrant_ops": 53,
+        "n_entrant_events": 338,
+        "share_entrant_events": 0.5121212121212121,
+        "net_entrant_usd": 75482.18983090355,
+        "share_entrant_net": 0.4013400703023247,
+        "cross_reclassified_ops": 6,
+        "n_strict_entrant_events": 298,
+        "share_strict_entrant_events": 0.45151515151515154,
+        "net_strict_entrant_usd": 67644.27132095332,
+        "share_strict_entrant_net": 0.35966572602516084,
+        "n_post_created_all": 357,
+        "share_ev_post_created_all": 0.5409090909090909,
+        "net_post_created_all": 115354.83743352219,
+        "share_net_post_created_all": 0.6133436068693457,
+        "n_post_created_newop": 252,
+        "share_ev_post_created_newop": 0.38181818181818183,
+        "net_post_created_newop": 68569.10782474854,
+        "share_net_post_created_newop": 0.3645830972392557,
+        "verdict": "PASS",
+        "reason": "entrants won 51.2% events / 40.1% net (>=15%)",
+        "top_post_ops": [
+          {
+            "op": "0x0f7fa49f82a92beb5866f56ecac10b98c2f7736d",
+            "n_post": 1,
+            "net_post": 28567.472775973332,
+            "share_net": 0.151893732255961,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 2,
+            "min_block": 53485941
+          },
+          {
+            "op": "0x00befef6df0aa38e024f964097b2bf1e7163f597",
+            "n_post": 22,
+            "net_post": 20278.940687531966,
+            "share_net": 0.10782346801839372,
+            "is_entrant": false,
+            "any_post_created_contract": true,
+            "n_addrs": 19,
+            "min_block": 53032824
+          },
+          {
+            "op": "0x4b0da8071949a94238b12776efc7363b6e17bcd3",
+            "n_post": 6,
+            "net_post": 19447.386500771314,
+            "share_net": 0.10340208044971887,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 4,
+            "min_block": 60207789
+          },
+          {
+            "op": "0x03b38abaf0659c0a7206c4a13260cd3caf2a9ad6",
+            "n_post": 29,
+            "net_post": 17615.101851173564,
+            "share_net": 0.0936597922128405,
+            "is_entrant": false,
+            "any_post_created_contract": true,
+            "n_addrs": 33,
+            "min_block": 52620815
+          },
+          {
+            "op": "0x2f1367d368a12f796657779b35ac30dfcd890f88",
+            "n_post": 5,
+            "net_post": 14604.876132406323,
+            "share_net": 0.07765437153940256,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 5,
+            "min_block": 57496604
+          },
+          {
+            "op": "0x33814e4f91f7d33e4ab3fe86d693ede0d71c1897",
+            "n_post": 25,
+            "net_post": 8925.068373790786,
+            "share_net": 0.04745473835105575,
+            "is_entrant": false,
+            "any_post_created_contract": true,
+            "n_addrs": 20,
+            "min_block": 53032839
+          },
+          {
+            "op": "0x130bc2f5ff175dfe27b6eeca460430ea9a7c6bf1",
+            "n_post": 17,
+            "net_post": 8228.641558550342,
+            "share_net": 0.043751825284871884,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 13,
+            "min_block": 55160612
+          },
+          {
+            "op": "0x11d0137bd852aca85bbe8cf36ef5d40238a1a48f",
+            "n_post": 5,
+            "net_post": 6881.268549970011,
+            "share_net": 0.036587820382543365,
+            "is_entrant": false,
+            "any_post_created_contract": true,
+            "n_addrs": 15,
+            "min_block": 52620814
+          }
+        ]
+      },
+      "N2c_longtail": {
+        "label": "N2c: Base long-tail",
+        "n_pre": 22,
+        "net_pre_usd": 1470.7960198397075,
+        "n_pre_ops": 13,
+        "top3_pre": 0.8764421979647272,
+        "n_post": 1,
+        "net_post_usd": 24.767604923431144,
+        "n_post_ops": 1,
+        "top3_post": 1.0,
+        "n_entrant_ops": 1,
+        "n_entrant_events": 1,
+        "share_entrant_events": 1.0,
+        "net_entrant_usd": 24.767604923431144,
+        "share_entrant_net": 1.0,
+        "cross_reclassified_ops": 0,
+        "n_strict_entrant_events": 1,
+        "share_strict_entrant_events": 1.0,
+        "net_strict_entrant_usd": 24.767604923431144,
+        "share_strict_entrant_net": 1.0,
+        "n_post_created_all": 0,
+        "share_ev_post_created_all": 0.0,
+        "net_post_created_all": 0,
+        "share_net_post_created_all": 0.0,
+        "n_post_created_newop": 0,
+        "share_ev_post_created_newop": 0.0,
+        "net_post_created_newop": 0,
+        "share_net_post_created_newop": 0.0,
+        "verdict": "INCONCLUSIVE",
+        "reason": "n_post=1 < 50 (R1/R3 underpowered)",
+        "top_post_ops": [
+          {
+            "op": "0xc27a2b4bd5b374c3cb3c711e17901628824f8258",
+            "n_post": 1,
+            "net_post": 24.767604923431144,
+            "share_net": 1.0,
+            "is_entrant": true,
+            "any_post_created_contract": false,
+            "n_addrs": 3,
+            "min_block": 53571266
+          }
+        ]
+      },
+      "ctx_morpho_lt1": {
+        "label": "Ctx: base/morpho <$1",
+        "n_pre": 249,
+        "net_pre_usd": 30203.764180519454,
+        "n_pre_ops": 41,
+        "top3_pre": 0.7028738680464848,
+        "n_post": 56,
+        "net_post_usd": 5241.1584912461,
+        "n_post_ops": 19,
+        "top3_post": 0.9147260870980038,
+        "n_entrant_ops": 11,
+        "n_entrant_events": 20,
+        "share_entrant_events": 0.35714285714285715,
+        "net_entrant_usd": 374.37700159876005,
+        "share_entrant_net": 0.07143020044596111,
+        "cross_reclassified_ops": 2,
+        "n_strict_entrant_events": 17,
+        "share_strict_entrant_events": 0.30357142857142855,
+        "net_strict_entrant_usd": 349.25473492197835,
+        "share_strict_entrant_net": 0.06663693446884146,
+        "n_post_created_all": 10,
+        "share_ev_post_created_all": 0.17857142857142858,
+        "net_post_created_all": 245.55376675287295,
+        "share_net_post_created_all": 0.04685104775270626,
+        "n_post_created_newop": 9,
+        "share_ev_post_created_newop": 0.16071428571428573,
+        "net_post_created_newop": 226.42907533576374,
+        "share_net_post_created_newop": 0.04320210421301905,
+        "verdict": "PASS",
+        "reason": "entrants won 35.7% events / 7.1% net (>=15%)",
+        "top_post_ops": [
+          {
+            "op": "0x08ac8991b3ff01d8540109a8e314e7e6abc777fc",
+            "n_post": 24,
+            "net_post": 4059.752091262357,
+            "share_net": 0.7745905982509488,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 38,
+            "min_block": 50483152
+          },
+          {
+            "op": "0x7098ea9621b22def12eaf47a16b6b69351f95349",
+            "n_post": 2,
+            "net_post": 510.4417618356413,
+            "share_net": 0.09739101816672639,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 5,
+            "min_block": 50534668
+          },
+          {
+            "op": "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            "n_post": 4,
+            "net_post": 224.0305454600244,
+            "share_net": 0.04274447068032863,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 47,
+            "min_block": 51354208
+          },
+          {
+            "op": "0x7ea012de84bed9299ef44a68b39849fbdcd23541",
+            "n_post": 1,
+            "net_post": 158.10541091317978,
+            "share_net": 0.03016611903212829,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 2,
+            "min_block": 54923114
+          },
+          {
+            "op": "0x472792cf6cf2c7ee90044e0961752b38ff0f6b44",
+            "n_post": 1,
+            "net_post": 60.71296825059828,
+            "share_net": 0.011583883286873013,
+            "is_entrant": true,
+            "any_post_created_contract": false,
+            "n_addrs": 2,
+            "min_block": 60217553
+          },
+          {
+            "op": "0x1ad1c482ac13b310311a81a3323c99691e859f97",
+            "n_post": 4,
+            "net_post": 39.10622962678211,
+            "share_net": 0.007461371315539915,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 7,
+            "min_block": 54922997
+          },
+          {
+            "op": "0x074c3b18100173e8cf6e83f6a30216a30a3cddc0",
+            "n_post": 4,
+            "net_post": 36.865751850432716,
+            "share_net": 0.007033893730175631,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 12,
+            "min_block": 54922701
+          },
+          {
+            "op": "0x16e475d9e1bbf0897a50c0ff2dea67fd484750fd",
+            "n_post": 1,
+            "net_post": 21.2933905619786,
+            "share_net": 0.004062725940752087,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 9,
+            "min_block": 52893550
+          }
+        ]
+      },
+      "ctx_morpho_lt25": {
+        "label": "Ctx: base/morpho <$25",
+        "n_pre": 511,
+        "net_pre_usd": 57635.70031262164,
+        "n_pre_ops": 66,
+        "top3_pre": 0.45728243025742127,
+        "n_post": 344,
+        "net_post_usd": 14257.356112883353,
+        "n_post_ops": 67,
+        "top3_post": 0.5088441659215839,
+        "n_entrant_ops": 42,
+        "n_entrant_events": 153,
+        "share_entrant_events": 0.44476744186046513,
+        "net_entrant_usd": 3331.8896074081854,
+        "share_entrant_net": 0.23369617627754946,
+        "cross_reclassified_ops": 5,
+        "n_strict_entrant_events": 132,
+        "share_strict_entrant_events": 0.38372093023255816,
+        "net_strict_entrant_usd": 3123.692859516605,
+        "share_strict_entrant_net": 0.21909341639393767,
+        "n_post_created_all": 127,
+        "share_ev_post_created_all": 0.3691860465116279,
+        "net_post_created_all": 2706.5959863261874,
+        "share_net_post_created_all": 0.18983856227596294,
+        "n_post_created_newop": 83,
+        "share_ev_post_created_newop": 0.24127906976744187,
+        "net_post_created_newop": 1378.334745606929,
+        "share_net_post_created_newop": 0.09667533971192782,
+        "verdict": "PASS",
+        "reason": "entrants won 44.5% events / 23.4% net (>=15%)",
+        "top_post_ops": [
+          {
+            "op": "0x08ac8991b3ff01d8540109a8e314e7e6abc777fc",
+            "n_post": 24,
+            "net_post": 4059.752091262357,
+            "share_net": 0.2847478914827588,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 38,
+            "min_block": 50483152
+          },
+          {
+            "op": "0x025c5f5b3660a14122aa9d5877ac518a49e3c71f",
+            "n_post": 21,
+            "net_post": 2202.9125071037192,
+            "share_net": 0.15451059015865534,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 47,
+            "min_block": 51354208
+          },
+          {
+            "op": "0x5451c4b4ea335bfb71f75316594bb68d26d30917",
+            "n_post": 28,
+            "net_post": 992.107881141049,
+            "share_net": 0.06958568428016973,
+            "is_entrant": true,
+            "any_post_created_contract": false,
+            "n_addrs": 5,
+            "min_block": 53646794
+          },
+          {
+            "op": "0xa00003b2e58e808bcb536041045a5d0f7750c777",
+            "n_post": 2,
+            "net_post": 611.8763555196891,
+            "share_net": 0.0429165373071365,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 5,
+            "min_block": 52342201
+          },
+          {
+            "op": "0x0b1f0054c8b5603d2b76feb8bd2cee9d96fe73b6",
+            "n_post": 20,
+            "net_post": 562.4983736523017,
+            "share_net": 0.03945320360932923,
+            "is_entrant": true,
+            "any_post_created_contract": true,
+            "n_addrs": 26,
+            "min_block": 54922700
+          },
+          {
+            "op": "0x7098ea9621b22def12eaf47a16b6b69351f95349",
+            "n_post": 2,
+            "net_post": 510.4417618356413,
+            "share_net": 0.03580199286559108,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 5,
+            "min_block": 50534668
+          },
+          {
+            "op": "0x04f2d23e24211cfde48fe46ba255bef0a330a5f4",
+            "n_post": 29,
+            "net_post": 474.3447990370661,
+            "share_net": 0.033270179637894755,
+            "is_entrant": false,
+            "any_post_created_contract": false,
+            "n_addrs": 13,
+            "min_block": 52342205
+          },
+          {
+            "op": "0x0efd126dcc3f9675fba65db4d4c0be447ee95891",
+            "n_post": 15,
+            "net_post": 454.6703593874066,
+            "share_net": 0.031890229562026126,
+            "is_entrant": false,
+            "any_post_created_contract": true,
+            "n_addrs": 17,
+            "min_block": 52690856
+          }
+        ]
+      },
+      "ctx_arbs_all": {
+        "label": "Ctx: Base all arbs",
+        "n_pre": 24,
+        "net_pre_usd": 1719.8120064543057,
+        "n_pre_ops": 15,
+        "top3_pre": 0.8131549701387978,
+        "n_post": 1,
+        "net_post_usd": 24.767604923431144,
+        "n_post_ops": 1,
+        "top3_post": 1.0,
+        "n_entrant_ops": 1,
+        "n_entrant_events": 1,
+        "share_entrant_events": 1.0,
+        "net_entrant_usd": 24.767604923431144,
+        "share_entrant_net": 1.0,
+        "cross_reclassified_ops": 0,
+        "n_strict_entrant_events": 1,
+        "share_strict_entrant_events": 1.0,
+        "net_strict_entrant_usd": 24.767604923431144,
+        "share_strict_entrant_net": 1.0,
+        "n_post_created_all": 0,
+        "share_ev_post_created_all": 0.0,
+        "net_post_created_all": 0,
+        "share_net_post_created_all": 0.0,
+        "n_post_created_newop": 0,
+        "share_ev_post_created_newop": 0.0,
+        "net_post_created_newop": 0,
+        "share_net_post_created_newop": 0.0,
+        "verdict": "INCONCLUSIVE",
+        "reason": "n_post=1 < 50 (R1/R3 underpowered)",
+        "top_post_ops": [
+          {
+            "op": "0xc27a2b4bd5b374c3cb3c711e17901628824f8258",
+            "n_post": 1,
+            "net_post": 24.767604923431144,
+            "share_net": 1.0,
+            "is_entrant": true,
+            "any_post_created_contract": false,
+            "n_addrs": 3,
+            "min_block": 53571266
+          }
+        ]
+      }
+    },
+    "meta_stats": {
+      "n_addrs": 228,
+      "n_contracts": 226,
+      "n_eoa": 0,
+      "n_eip7702": 2,
+      "direct_create": 207,
+      "factory_log": 3,
+      "unresolved_factory": 16,
+      "shared_factories": []
+    }
+  },
+  "rpc_stats": {
+    "call_rpc": {
+      "batch_ok": 3790,
+      "single_ok": 559,
+      "429": 20
+    },
+    "code_rpc": {
+      "batch_ok": 318,
+      "429": 1
+    },
+    "rcpt_rpc": {
+      "single_ok": 226,
+      "429": 1
+    }
+  }
+}
