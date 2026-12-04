@@ -17,7 +17,7 @@ Every core screen was pre-registered and SHA-256 hash-locked before I saw any da
 
 > **Short version**
 >
-> - After Denim, 57.6% of <$5-gas Base Morpho liquidations landed 2+ blocks (400 ms+) after the borrower became liquidatable. An exact multi-tick QuoterV2 replay (0.0 bps error) showed that 57.5% of N1's delay >= 2 liquidation profits went through private inventory vaults or off-chain RFQs, where unwinding on public DEXs would have lost $8.9k to $10.7k. None of the top 10 liquidations delayed by 10+ blocks were profitable on public pools at the first block where the borrower's health factor dropped below 1.0 (`B_first`). Those positions sat in a refill queue waiting for arbitrageurs to replenish depleted pools.
+> - After Denim, 57.6% of <$5-gas Base Morpho liquidations landed 2+ blocks (400 ms+) after the borrower became liquidatable. An exact multi-tick QuoterV2 replay (exact zero-bps error) showed that 57.5% of N1's delay >= 2 liquidation profits went through private inventory vaults or off-chain RFQs, where unwinding on public DEXs would have lost $8.9k to $10.7k. None of the top 10 liquidations delayed by 10+ blocks were profitable on public pools at the first block where the borrower's health factor dropped below 1.0 (`B_first`). Those positions sat in a refill queue waiting for arbitrageurs to replenish depleted pools.
 > - Bringing $100,000 of working inventory didn't rescue the strategy (`N5-A′`). Across 90 days of Base Morpho `cbXRP`, leftover-queue net profit totaled $6,698 under US spot ($6,356 on an analytical offshore perp benchmark), with 93.6% coming from one Nov 8 crash episode and only $430 across the remaining 89 days. Formal verdict: `INCONCLUSIVE (R6)`, practical KILL.
 > - An exploratory 20-block probe suggested Base's $5–$25 PGA tier burned 121%–139% of winning net profit in rival reverts. My pre-registered 140-block census (`base_revert_ci`) put known-liquidator revert burn at 97.4% (95% CI [41.1%, 240.7%]). Because that interval straddles 100%, the verdict is `INCONCLUSIVE`, not `NEGATIVE-SUM`. What clearly rose after Denim was winner sequencer take, jumping from 3.8% to 35.0% in that tier.
 > - Leaving the EVM didn't escape gas auctions. In a 30-day Sui census across Suilend, NAVI, and Scallop, 87% of the $44.5k in net liquidation profit sat inside >=$5 shared-object gas auctions, leaving roughly $1,750/month in <$1-gas flow across all three protocols combined.
@@ -29,7 +29,7 @@ Every core screen was pre-registered and SHA-256 hash-locked before I saw any da
 
 The scorecard below lists every track with its pre-registration status, scope, headline measurement, and frozen verdict. Informational audits were run after the fact and never altered a recorded screen verdict.
 
-![Table 1: Complete Empirical Scorecard Across 18 EVM Chains and Sui Mainnet](../figures/table1_scorecard.png)
+![Table 1: Summary of All Screens and Audits Across 18 EVM Chains and Sui](../figures/article1/s1_1_scorecard.png)
 
 The baseline atomic DEX screens (Tests 1–3 and Test 5) landed where you might expect. Across 18 EVM chains in Test 3's 90-day sampled screen, the highest median gross profit per transaction before gas was $0.23 on Ethereum, while most chains sat between $0.00 and $0.05. Test 5's long-tail screen failed seven chains outright, while Base finished `INCONCLUSIVE (R1/R3)` for an obvious reason: sampling a fixed 60 blocks per day shrank to just 12 seconds of chain time per day once Base moved to 200 ms blocks. That mistake led directly to rule `R4`, which requires equal chain time rather than equal block counts.
 
@@ -43,9 +43,11 @@ Base's Denim upgrade went live at block 53,556,127 (Nov 5, 2026, 18:00:01 UTC). 
 
 My pre-registered post-Denim scan (`N1`, covering 17.25 days after Nov 5) found that 80 of 139 `<$5`-gas Morpho liquidations (57.6%) landed at least two blocks (`>= 400 ms`) after `B_first`, the first block where the borrower's health factor dropped below 1.0. Even at a glance, those 80 transactions only make up 21 independent episodes, and three crash clusters hold 96.6% of the $7,109 in `delay >= 2` net profit, so `N1` is formally `INCONCLUSIVE (R6)` and I don't extrapolate that burst into a steady-state run-rate.
 
-Before spending time or money on live infrastructure (which would've been `N4`), I ran an exploratory replay of the top 25 `delay >= 2` events against historical pool state. The script runs exact V3 swap math across all five Base concentrated-liquidity factories plus Uniswap v4, made 3,048 archive RPC calls, and matched on-chain `QuoterV2` to 0.000000 bps across 102 cross-checks.
+Before spending time or money on live infrastructure (which would've been `N4`), I ran an exploratory replay of the top 25 `delay >= 2` events against historical pool state. The script runs exact V3 swap math across all five Base concentrated-liquidity factories plus Uniswap v4, made 3,048 archive RPC calls, and matched on-chain `QuoterV2` with exact zero-bps error across 102 cross-checks.
 
-![Base cbXRP Dislocation and Public-DEX Capacity Collapse](../figures/fig1_cbxrp_dislocation_and_capacity.png)
+![Slide 2.1: Nov 8 Base cbXRP Dislocation vs. Coinbase and Private Vault](../figures/article1/s2_1_cbxrp_dislocation.png)
+
+![Slide 2.2: Public DEX Unwind Capacity Collapse vs. Private Vault Fill](../figures/article1/s2_2_cbxrp_unwind_capacity.png)
 
 The single biggest trade shows why the headline delay number is misleading. Transaction `0xf20af899…` (`cbXRP/USDC`, 3-block delay, $3,577 net) made up 50.3% of all `N1` `delay >= 2` net profit on its own, yet its receipt has zero DEX `Swap` events. Instead, liquidator contract `0x87a67c80…` sold 30,530 `cbXRP` straight into a vault called `OraclePool` (`0x3af37c57…`) at $1.0918, just 1.19% below Coinbase's $1.1049 spot price.
 
@@ -57,7 +59,7 @@ Two more fills went through an off-chain KyberSwap RFQ wallet (`0x7c4c7ac3…`, 
 
 The `>= 10`-block tail ran into the same wall. None of the top ten liquidations delayed by 10+ blocks would've been profitable on public DEXs at `B_first` (0/10), because same-block bots had already drained pool depth. Adding up all public `cbXRP` pools together, even the refilled market at `B_first + 1` could only take about 5,000 `cbXRP` (peaking at +$65 cumulative profit at 2,500 `cbXRP`) before cumulative wave profit fell to -$117 at 7,500 `cbXRP`. With over 70,000 `cbXRP` liquidatable at once, the rest sat open for 27 to 62 seconds in a refill queue, waiting for CEX–DEX arbitrageurs to top the pools back up block by block.
 
-Some of the post-Denim flow was genuinely unwindable on public pools. The `cbBTC/USDC` wave at block 60217546 had enough public depth for 3.0 `cbBTC` (+$3,854 gross), though blocks 0 through 5 of that episode were a gas war costing $29 to $990 per transaction. Outside those two big cascades, all eight small `cbDOGE`, `cbETH`, `WETH`, and `cbBTC` liquidations I checked were cleanly profitable at `B_first` under $5 gas (and under $1 on `cbDOGE`). Those non-cascade segments added up to $534.57 over the 17.25-day window ($291.87 on `cbDOGE` plus $242.70 across the other 18 small episodes), which scales by `30 / 17.25` to roughly $930/month as a short-window ceiling. That wasn't nearly enough to justify building live infrastructure, so I killed `N4`.
+Some of the post-Denim flow was genuinely unwindable on public pools. The `cbBTC/USDC` wave at block 60217546 had enough public depth for 3 `cbBTC` (+$3,854 gross), though blocks 0 through 5 of that episode were a gas war costing $29 to $990 per transaction. Outside those two big cascades, all eight small `cbDOGE`, `cbETH`, `WETH`, and `cbBTC` liquidations I checked were cleanly profitable at `B_first` under $5 gas (and under $1 on `cbDOGE`). Those non-cascade segments added up to $534.57 over the 17.25-day window ($291.87 on `cbDOGE` plus $242.70 across the other 18 small episodes), which scales by `30 / 17.25` to roughly $930/month as a short-window ceiling. That wasn't nearly enough to justify building live infrastructure, so I killed `N4`.
 
 ---
 
@@ -65,9 +67,11 @@ Some of the post-Denim flow was genuinely unwindable on public pools. The `cbBTC
 
 If public DEX pools break during a cascade, the obvious workaround is to hold USDC on Base, grab `cb`-wrapped collateral straight off Morpho, and hedge on Coinbase spot.
 
-I pre-registered that test as `N5-A′` (`PREREG_N5A_PRIME.md`, SHA-256 `e09dfdc230df…`, independently code-audited before freezing). It walked 90 days of Base Morpho history across 7,409 receipts and 3,912 historical health-factor reconstructions, with zero interest-rate-model fallbacks and 3/3 raw-RPC spot checks matching. To stick to flow a newcomer could actually reach, I excluded the `OraclePool` family and kept only leftover-queue events where at least 1.0 second of slack existed and the actual winner captured 30% or less of the Coinbase-mid edge. Hedges were priced strictly without lookahead using Coinbase minute-low at 1 second, +10-minute and +30-minute closes, plus an analytical 4.5 bps offshore perp benchmark (not actionable for a US operator).
+I pre-registered that test as `N5-A′` (`PREREG_N5A_PRIME.md`, SHA-256 `e09dfdc230df…`, independently code-audited before freezing). It walked 90 days of Base Morpho history across 7,409 receipts and 3,912 historical health-factor reconstructions, with zero interest-rate-model fallbacks and 3/3 raw-RPC spot checks matching. To stick to flow a newcomer could actually reach, I excluded the `OraclePool` family and kept only leftover-queue events where at least 1 second of slack existed and the actual winner captured 30% or less of the Coinbase-mid edge. Hedges were priced strictly without lookahead using Coinbase minute-low at 1 second, +10-minute and +30-minute closes, plus an analytical 4.5 bps offshore perp benchmark (not actionable for a US operator).
 
-![N5-A′ 90-Day Inventory Capture vs. Single-Day Crash Concentration](../figures/fig2_n5a_prime_concentration.png)
+![Slide 3.1: N5-A′ 90-Day Inventory Capture vs. Viability Cutoff](../figures/article1/s3_1_inventory_concentration.png)
+
+![Slide 3.2: Steady-State Base Morpho cbXRP Market Share](../figures/article1/s3_2_inventory_market_share.png)
 
 In the primary cell (US spot at 50 bps, 10-minute hedge, $100k capital cap, 17 episodes), `cbXRP` made $6,698 over 90 days ($2,233/month), less than half the pre-registered $15,000 kill bar. The 1-second minute-low variant made $6,169, and the analytical perp benchmark made $6,356.
 
@@ -85,9 +89,9 @@ Over Base Morpho's 83-day steady state (Sep 1 to Nov 22), an early exploratory p
 
 Five blocks per tier can't carry a claim like that, so I pre-registered a confirmatory census (`base_revert_ci`, SHA-256 `cacc3b115c83…`). It sampled 100 post-Denim blocks (25 per gas tier) and 40 pre-Denim blocks (10 per tier) deterministically using `SEED = 20261125`. Blocks were tiered by peak gas (`max(gas_usd)`), reverts were summed over `B..B+2` windows stopping strictly at any subsequent winning block (sampled or unsampled), and revert attribution matched against 687 known liquidator contracts (`eoa_direct = 0`, public protocol routers excluded). Confidence intervals came from 2,000 episode-cluster bootstrap resamples. Plumbing checked out cleanly, with zero winner-gas mismatches across 330 winning transactions and 3/3 raw-RPC spot checks matching.
 
-![Base PGA Revert-Burn Confirmatory 95% CI Forest Plot and Post-Denim Sequencer Take](../figures/fig3_base_revert_ci_forest.png)
+![Slide 4.1: Base Morpho Rival Revert Gas as % of Winning Profit (95% Confidence Ranges)](../figures/article1/s4_1_base_revert_ci.png)
 
-![Table 2: Base Morpho PGA Revert Burn Confirmatory 95% CIs](../figures/table2_base_revert_ci.png)
+![Slide 4.2: Winner Sequencer Take Before vs. After Base Denim Upgrade](../figures/article1/s4_2_base_sequencer_take.png)
 
 For the headline `$5–$25` tier (`H1`), known-liquidator revert burn landed at 97.4% of winning net profit, with a 95% CI of [41.1%, 240.7%]. The earlier 121%–139% exploratory estimate sits inside that range, and the point estimate is right around break-even, but the interval straddles 100%. Under the frozen rules the verdict is `INCONCLUSIVE`, neither confirming nor refuting negative-sum competition. A broader definition that adds any revert paying at least $0.25 in L2 gas gives 194.8% [76.9%, 517.9%], which doesn't settle it either. Resolving the mid-tier would take a larger sample (`R1`).
 
@@ -113,7 +117,9 @@ If public liquidation margins are this tight, it's fair to ask why DeFi backtest
 
 On receipt logs alone, `ethereum/fluid` cleared every pre-registered gate, with 99 qualifying liquidations across 15 active UTC days, $451,167 net profit after dropping the top two transactions, 61% Top-3 share, and $0 in logged builder bribes.
 
-![Ethereum Fluid Hidden Builder Bribes and Native-ETH Accounting Leaks](../figures/fig4_eth_fluid_bribe_retention.png)
+![Slide 6.1: Ethereum Fluid Direct Builder Bribes vs. Searcher Retention](../figures/article1/s6_1_eth_fluid_bribes.png)
+
+![Slide 6.2: Ethereum Fluid Active Days Before vs. After Trace Cleanup](../figures/article1/s6_2_eth_fluid_active_days.png)
 
 An exploratory internal-trace audit broke that pass on two independent fronts, so I recorded it under `R2` as `PASS, not pursued`.
 
@@ -129,17 +135,19 @@ All five other chains in Test 4b (Arbitrum, Base, Polygon, Avalanche, and Sonic)
 
 With atomic DEX arbitrage and lending liquidations closed, the main remaining on-chain idea was inventory CEX–DEX arbitrage on mid-cap pools. Rather than working backward from Ethereum top-of-block trades, I ran a live 48-hour screen to see whether mid-cap L2 and alt-L1 pools actually hold executable spreads open for at least 4 seconds and 2 blocks.
 
-`Test 6` (`PREREG_CEXDEX_48H.md`, SHA-256 `f17d98e5…2ded`) ran continuously for 48.00 hours (2026-11-24 06:28 UTC to 2026-11-26 06:28 UTC). Every 2.0 seconds, a `Multicall3` poller checked 16 verified CLMM `TOKEN/USDC` pools across Arbitrum, Base, Optimism, Avalanche, Sonic, and HyperEVM, reading `ArbSys.arbBlockNumber()` on Arbitrum so L2 blocks were tracked accurately. Each pool was priced simultaneously against Coinbase or Kraken spot (gated at a deliberately generous 10 bps fee) and against Hyperliquid at 4.5 bps as an analytical benchmark. Valid-tick coverage hit 99.7%–99.8% across all 32 `(pool, venue)` pairs.
+`Test 6` (`PREREG_CEXDEX_48H.md`, SHA-256 `f17d98e5…2ded`) ran continuously for 48 hours (2026-11-24 06:28 UTC to 2026-11-26 06:28 UTC). Every 2 seconds, a `Multicall3` poller checked 16 verified CLMM `TOKEN/USDC` pools across Arbitrum, Base, Optimism, Avalanche, Sonic, and HyperEVM, reading `ArbSys.arbBlockNumber()` on Arbitrum so L2 blocks were tracked accurately. Each pool was priced simultaneously against Coinbase or Kraken spot (gated at a deliberately generous 10 bps fee) and against Hyperliquid at 4.5 bps as an analytical benchmark. Valid-tick coverage hit 99.7%–99.8% across all 32 `(pool, venue)` pairs.
 
-![Test 6 Live 48h CEX–DEX Screen Outcomes and arb_AAVE_uv3 Self-Impact Collapse](../figures/fig5_test6_cexdex_self_impact.png)
+![Slide 7.1: 48-Hour Live CEX–DEX Screen Outcomes Across 32 Pairs](../figures/article1/s7_1_cexdex_screen_outcomes.png)
+
+![Slide 7.2: Arbitrum AAVE/USDC Self-Impact Collapse Under Exact Replay](../figures/article1/s7_2_cexdex_self_impact.png)
 
 30 of the 32 pairs produced zero capturable episodes. 20 of those pairs (PENDLE, UNI, LINK on three chains, AVAX on UniV3 and Pharaoh, VIRTUAL, S, and HYPE) are clean `FAIL`s in normal 26.7%–80.7% realized volatility. The other ten pairs (ARB, GMX, AERO, MORPHO, and OP) ran during bottom-quartile volatility for those tokens (17.6th–21.0th percentile of the prior 90 days), so rule `R5` labels them `INCONCLUSIVE (R5)`. I didn't prioritize re-testing them because `p99 |mid div|` on AERO, ARB, and OP sat at 17.0–40.9 bps, below round-trip execution costs.
 
-`arb_AAVE_uv3` against Coinbase passed all five frozen rules, logging 269 capturable episodes (268 after a gap check) across 8 of 12 four-hour buckets, 48.5 bps median divergence, $1,028.2 total ($1,013.3 drop-top-2) in summed passive episode peaks at 10 bps, and 8.0-second (31-block) median persistence during normal 44.3rd-percentile AAVE volatility. A 20-episode historical `QuoterV2` audit confirmed -0.13 bps median quote error and zero telemetry glitches. The Hyperliquid leg also passed (115 episodes, $391.3 drop-top-2), strictly as an analytical benchmark.
+`arb_AAVE_uv3` against Coinbase passed all five frozen rules, logging 269 capturable episodes (268 after a gap check) across 8 of 12 four-hour buckets, 48.5 bps median divergence, $1,028 total ($1,013 drop-top-2) in summed passive episode peaks at 10 bps, and 8-second (31-block) median persistence during normal 44.3rd-percentile AAVE volatility. A 20-episode historical `QuoterV2` audit confirmed -0.13 bps median quote error and zero telemetry glitches. The Hyperliquid leg also passed (115 episodes, $391 drop-top-2), strictly as an analytical benchmark.
 
-Even so, I recorded `arb_AAVE_uv3 / cex_spot` under `R2` as `PASS, not pursued`, based on an exploratory multi-tick `QuoterV2` self-impact replay verified to 0.00 bps error on 14 real pool swaps. The passive screen treated each of the 269 episodes as an independent $1,000 fill ($269,000 of notional sold into a pool holding only $162.6k TVL, or $56.7k USDC and 1,115 AAVE; even the $5k reference size already scored $0.0). Over the full 48 hours, `arb_AAVE_uv3` traded just $136,076 in two-way volume across 1,469 swaps, and all 570 real profitable trader-sell-AAVE swaps priced against Coinbase 1m at 10 bps made $263.89 combined. Once your own swap moves the pool's tick, the rest of the episode vanishes, capping realistic gross profit at $10.46–$130.66 for the 48 hours ($5–$65/day).
+Even so, I recorded `arb_AAVE_uv3 / cex_spot` under `R2` as `PASS, not pursued`, based on an exploratory multi-tick `QuoterV2` self-impact replay verified to zero bps error on 14 real pool swaps. The passive screen treated each of the 269 episodes as an independent $1,000 fill ($269,000 of notional sold into a pool holding only $162.6k TVL, or $56.7k USDC and 1,115 AAVE; even the $5k reference size already scored $0). Over the full 48 hours, `arb_AAVE_uv3` traded just $136,076 in two-way volume across 1,469 swaps, and all 570 real profitable trader-sell-AAVE swaps priced against Coinbase 1m at 10 bps made $263.89 combined. Once your own swap moves the pool's tick, the rest of the episode vanishes, capping realistic gross profit at $10.46–$130.66 for the 48 hours ($5–$65/day).
 
-Operational friction closed the gap even further. All 269 episodes ran in one direction (`BUY_CEX_SELL_DEX`) while Coinbase AAVE dropped from $96.75 to $91.20, and they stopped completely during the final 12 hours when AAVE bounced from $91.5 to $96.4. At a 35 bps retail taker fee the pair hit only 5 of 12 buckets (below Rule 2's 6/12 gate). Coinbase supports AAVE only on Ethereum L1, so restocking Arbitrum inventory eats L1 gas and bridging costs, while holding $5k of unhedged spot AAVE at 74.0% annualized volatility swings roughly ±$195/day against $5–$65/day of gross revenue.
+Operational friction closed the gap even further. All 269 episodes ran in one direction (`BUY_CEX_SELL_DEX`) while Coinbase AAVE dropped from $96.75 to $91.20, and they stopped completely during the final 12 hours when AAVE bounced from $91.50 to $96.40. At a 35 bps retail taker fee the pair hit only 5 of 12 buckets (below Rule 2's 6/12 gate). Coinbase supports AAVE only on Ethereum L1, so restocking Arbitrum inventory eats L1 gas and bridging costs, while holding $5k of unhedged spot AAVE at 74% annualized volatility swings roughly ±$195/day against $5–$65/day of gross revenue.
 
 ---
 
@@ -168,6 +176,6 @@ Put together, these ten pre-registered tracks and six exploratory audits close t
 
 ### Reproducibility
 
-All published verdicts, reports, raw JSON outputs, spot checks, and SHA-256 checksums for this article live read-only in [`OsefOnchain/research`](https://github.com/OsefOnchain/research) (`python scripts/verify_data_integrity.py` verifies all 14 published data files against `data/DATA_MANIFEST.sha256`). All five charts and both tables in this post are regenerated directly from `data/` by `scripts/generate_article1_charts.py` and `scripts/generate_article1_tables.py`.
+All published verdicts, reports, raw JSON outputs, spot checks, and SHA-256 checksums for this article live read-only in [`OsefOnchain/research`](https://github.com/OsefOnchain/research) (`python scripts/verify_data_integrity.py` verifies all 14 published data files against `data/DATA_MANIFEST.sha256`). All ten charts and the summary table in this post are regenerated directly from `data/` by `scripts/generate_article1_charts.py` and `scripts/generate_article1_tables.py`.
 
 *Next: Article 2 moves off-chain to US-regulated prediction markets (`PM-1`, `PM-2`, `PM-3`, `F1`, `F2`), covering Kalshi passive market making across 26,832 settled markets and a 72-hour keyless cross-venue screen against Polymarket US.*
