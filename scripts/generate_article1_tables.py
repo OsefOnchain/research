@@ -23,23 +23,27 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 if "text.parse_math" in plt.rcParams:
     plt.rcParams["text.parse_math"] = False
 
-NAVY = "#1B365D"
-TEAL = "#2A7B88"
-CRIMSON = "#B91C1C"
-AMBER = "#B45309"
-SLATE = "#475569"
-TEXT_DARK = "#0F172A"
-TEXT_MUTED = "#475569"
-BORDER = "#CBD5E1"
-STRIPE = "#F8FAFC"
-HEADER_BG = "#1B365D"
-HIGHLIGHT_BG = "#FEF2F2"
+BG = "#F7F7F5"
+INK = "#1B1B1F"
+MUTED = "#6B6F76"
+RULE = "#D6D7D3"
+HEADER_BG = "#EDEDEA"
+STRIPE = "#F1F1EE"
+HIGHLIGHT_BG = "#F0E8F3"
+PLUM = "#7B2D8E"
+OCHRE = "#C98A00"
+FAIL_INK = "#3A3D44"
+
+FONT_SERIF = ["Georgia", "Cambria", "serif"]
+FONT_SANS = ["Franklin Gothic Medium", "Arial", "sans-serif"]
+FONT_MONO = ["Consolas", "monospace"]
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "figure.facecolor": "#FFFFFF",
-    "savefig.facecolor": "#FFFFFF",
-    "savefig.dpi": 220,
+    "font.family": FONT_SANS,
+    "figure.facecolor": BG,
+    "axes.facecolor": BG,
+    "savefig.facecolor": BG,
+    "savefig.dpi": 200,
 })
 
 
@@ -55,10 +59,11 @@ def draw_styled_table(
     wrap_widths: list[int],
     verdict_col: int | None = None,
     highlight_row: int | None = None,
+    mono_cols: set[int] | None = None,
     fig_width: float = 13.6,
     font_size: float = 8.4,
 ) -> None:
-    """Render a crisp, publication-grade editorial table to PNG."""
+    """Render a crisp, booktabs-style editorial table to PNG."""
     wrapped_rows: list[list[str]] = []
     row_line_counts: list[int] = []
     for row in rows:
@@ -88,24 +93,24 @@ def draw_styled_table(
     bottom_margin = 0.48
     fig_height = top_margin + total_table_h + bottom_margin
 
-    fig = plt.figure(figsize=(fig_width, fig_height))
-    ax = fig.add_axes([0.02, bottom_margin / fig_height, 0.96, total_table_h / fig_height])
+    fig = plt.figure(figsize=(fig_width, fig_height), facecolor=BG)
+    ax = fig.add_axes([0.02, bottom_margin / fig_height, 0.96, total_table_h / fig_height], facecolor=BG)
     ax.set_xlim(0, sum(col_widths))
     ax.set_ylim(0, total_table_h)
     ax.axis("off")
 
     # Title & subtitle
     fig.text(
-        0.02, 1.0 - 0.26 / fig_height, title,
-        fontsize=13.5, fontweight="bold", color=TEXT_DARK, ha="left", va="top",
+        0.02, 1.0 - 0.24 / fig_height, title,
+        fontfamily=FONT_SERIF, fontsize=15.0, fontweight="bold", color=INK, ha="left", va="top",
     )
     fig.text(
         0.02, 1.0 - 0.62 / fig_height, subtitle,
-        fontsize=9.1, color=TEXT_MUTED, ha="left", va="top",
+        fontfamily=FONT_SANS, fontsize=9.6, color=MUTED, ha="left", va="top",
     )
     fig.text(
         0.02, 0.14 / fig_height, footer,
-        fontsize=8.0, color=TEXT_MUTED, ha="left", va="bottom",
+        fontfamily=FONT_SANS, fontsize=8.4, color=MUTED, ha="left", va="bottom",
     )
 
     total_w = sum(col_widths)
@@ -113,15 +118,17 @@ def draw_styled_table(
     for w in col_widths[:-1]:
         x_starts.append(x_starts[-1] + w)
 
-    # Draw header bar
+    # Booktabs header strip (subtle warm grey + crisp rules)
     y_top = total_table_h
     y_hdr_bot = y_top - header_h
     ax.add_patch(Rectangle((0, y_hdr_bot), total_w, header_h, facecolor=HEADER_BG, edgecolor="none", zorder=1))
+    ax.plot([0, total_w], [y_top, y_top], color=INK, linewidth=1.8, zorder=4)
+    ax.plot([0, total_w], [y_hdr_bot, y_hdr_bot], color=INK, linewidth=1.1, zorder=4)
     for j, (h_txt, x0, w, al) in enumerate(zip(wrapped_headers, x_starts, col_widths, col_aligns)):
         tx = x0 + 0.12 if al == "left" else (x0 + w - 0.12 if al == "right" else x0 + w / 2)
         ax.text(
             tx, y_hdr_bot + header_h / 2, h_txt,
-            fontsize=font_size + 0.3, fontweight="bold", color="#FFFFFF",
+            fontfamily=FONT_SANS, fontsize=font_size + 0.4, fontweight="bold", color=INK,
             ha=al, va="center", linespacing=1.28, zorder=3,
         )
 
@@ -130,38 +137,41 @@ def draw_styled_table(
     for i, (w_row, rh) in enumerate(zip(wrapped_rows, row_heights)):
         y_bot = cur_y - rh
         if highlight_row is not None and i == highlight_row:
-            bg = HIGHLIGHT_BG
+            row_bg = HIGHLIGHT_BG
         else:
-            bg = STRIPE if i % 2 == 1 else "#FFFFFF"
-        ax.add_patch(Rectangle((0, y_bot), total_w, rh, facecolor=bg, edgecolor="none", zorder=1))
-        ax.plot([0, total_w], [y_bot, y_bot], color=BORDER, linewidth=0.7, zorder=2)
+            row_bg = STRIPE if i % 2 == 1 else BG
+        ax.add_patch(Rectangle((0, y_bot), total_w, rh, facecolor=row_bg, edgecolor="none", zorder=1))
+        ax.plot([0, total_w], [y_bot, y_bot], color=RULE, linewidth=0.75, zorder=2)
 
         for j, (cell_txt, x0, w, al) in enumerate(zip(w_row, x_starts, col_widths, col_aligns)):
             tx = x0 + 0.12 if al == "left" else (x0 + w - 0.12 if al == "right" else x0 + w / 2)
-            color = TEXT_DARK
+            color = INK
             weight = "bold" if j == 0 else "normal"
+            ff = FONT_MONO if (mono_cols is not None and j in mono_cols) else FONT_SANS
             if verdict_col is not None and j == verdict_col:
                 weight = "bold"
                 up = cell_txt.upper()
-                if "INCONCLUSIVE" in up:
-                    color = AMBER
-                elif "NOT NEGATIVE-SUM" in up:
-                    color = TEAL
+                if "NOT NEGATIVE-SUM" in up:
+                    color = OCHRE
+                elif "INCONCLUSIVE" in up or "PASS, NOT PURSUED" in up:
+                    color = PLUM
                 elif "FAIL" in up or "KILL" in up or "EXPLORATORY NO" in up:
-                    color = CRIMSON
+                    color = FAIL_INK
                 elif "PASS" in up:
-                    color = NAVY
-            if highlight_row is not None and i == highlight_row and j in (0, 3, 4):
+                    color = OCHRE
+            if highlight_row is not None and i == highlight_row and j in (0, 3, 4, 5):
                 weight = "bold"
+                if j == 0:
+                    color = PLUM
             ax.text(
                 tx, y_bot + rh / 2, cell_txt,
-                fontsize=font_size, fontweight=weight, color=color,
+                fontfamily=ff, fontsize=font_size, fontweight=weight, color=color,
                 ha=al, va="center", linespacing=1.28, zorder=3,
             )
         cur_y = y_bot
 
-    # Outer border
-    ax.add_patch(Rectangle((0, 0), total_w, total_table_h, facecolor="none", edgecolor=NAVY, linewidth=1.0, zorder=4))
+    # Clean booktabs bottom rule (no heavy outer box)
+    ax.plot([0, total_w], [0, 0], color=INK, linewidth=1.4, zorder=4)
     fig.savefig(out_path)
     plt.close(fig)
 
@@ -208,7 +218,7 @@ def make_table1_scorecard() -> None:
         [
             "Test 6: Live 48h Mid-Cap CEX–DEX",
             "Yes (Self-impact: Expl.)",
-            "16 CLMM pools × 2 venues (32 pairs), 48.00h live (99.7%–99.8% cov)",
+            "16 CLMM pools × 2 venues (32 pairs), 48h live (99.7%–99.8% cov)",
             "30/32 pairs had 0 capturable eps (20 FAIL, 10 INCONCLUSIVE R5); arb_AAVE_uv3/cex_spot self-impact $5–$65/day on $162.6k TVL",
             "arb_AAVE_uv3/cex_spot: PASS, not pursued (R2); /hl analytical only; 5 pools INCONCLUSIVE (R5); 10 FAIL",
         ],
@@ -222,7 +232,7 @@ def make_table1_scorecard() -> None:
         [
             "Base QuoterV2 Unwind Audit",
             "Exploratory",
-            "Top 25 post-Denim N1 events (3,048 archive calls, 0.000000 bps err)",
+            "Top 25 post-Denim N1 events (3,048 archive calls, 0 bps quote error)",
             "57.5% of N1 delay >= 2 dollars via private vault/RFQ; 10+ blk bin 0/10 at B_first; zero-PGA public tail ~$930/mo",
             "Zero-capital Base Morpho (N4) KILLED",
         ],
@@ -253,7 +263,7 @@ def make_table1_scorecard() -> None:
         out_path=FIG_DIR / "table1_scorecard.png",
         title="Table 1. Empirical Screens & Forensic Audits Across 18 EVM Chains and Sui Mainnet",
         subtitle="Ten pre-registered, SHA-256 hash-locked tracks and six exploratory forensic audits (strictly read-only; exploratory audits never altered a frozen verdict).",
-        footer="Sources: data/summary_all_tracks.json, per-track report.md/verdict_*.md files, and data/governance/DEVIATIONS_ARCHIVE_PHASE1-2.md.",
+        footer="Source: OsefOnchain/research · Per-track reports, verdicts, and exploratory audit notes.",
         headers=headers,
         rows=rows,
         col_widths=[2.25, 1.15, 2.55, 3.85, 3.20],
@@ -319,8 +329,8 @@ def make_table2_base_revert_ci() -> None:
     draw_styled_table(
         out_path=FIG_DIR / "table2_base_revert_ci.png",
         title="Table 2. Base Morpho PGA Revert Burn: Exploratory Probe vs. Confirmatory 95% CIs",
-        subtitle="Pre-registered base_revert_ci census (25 post-Denim blocks/tier, 2,000 episode-cluster bootstraps, SEED=20261125; SHA-256 cacc3b115c83…).",
-        footer="Sources: data/tracks/10_base_revert_ci/revert_ci_results.json & verdict_revert_ci.md; 83d winning net & 20-block probe from PUBLIC_RESEARCH_DRAFT_2026-11-25.md.",
+        subtitle="Post-Denim Base Morpho census (25 blocks per tier, 2,000 episode-cluster bootstraps).",
+        footer="Source: OsefOnchain/research · Base Morpho post-Denim revert-burn census.",
         headers=headers,
         rows=rows,
         col_widths=[1.25, 1.25, 1.55, 3.35, 2.25, 3.35],
@@ -328,6 +338,7 @@ def make_table2_base_revert_ci() -> None:
         wrap_widths=[14, 12, 16, 36, 24, 34],
         verdict_col=5,
         highlight_row=2,
+        mono_cols={1, 2, 3, 4},
         fig_width=13.4,
         font_size=8.6,
     )
