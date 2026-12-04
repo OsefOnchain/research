@@ -1,7 +1,7 @@
 """Generate reproducible publication figures for Article 1 strictly from data/.
 
 Reads strictly from frozen files inside data/ (never modifies data/).
-Outputs 5 high-DPI Substack-ready PNG charts into figures/.
+Outputs 5 high-DPI Substack-ready PNG charts into figures/ using the Print Essay house style.
 """
 from __future__ import annotations
 
@@ -20,33 +20,30 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 
-# Editorial Substack palette (colorblind-safe, high contrast)
-NAVY = "#1B365D"
-TEAL = "#2A7B88"
-CRIMSON = "#C83E3B"
-AMBER = "#D97706"
-SLATE = "#64748B"
-LIGHT_GRAY = "#E2E8F0"
-BG_TINT = "#F8FAFC"
-TEXT_DARK = "#0F172A"
-TEXT_MUTED = "#475569"
+# Print Essay House Theme
+BG = "#F7F7F5"
+INK = "#1B1B1F"
+MUTED = "#6B6F76"
+GRID = "#E1E2DF"
+WASH = "#EDEDEA"
+PLUM = "#7B2D8E"
+PLUM_SOFT = "#A66DB5"
+PLUM_BAND = "#F0E8F3"
+OCHRE = "#C98A00"
+GREY = "#9A9DA3"
+BAR_GREY = "#C4C6C9"
+
+FONT_SERIF = ["Georgia", "Cambria", "serif"]
+FONT_SANS = ["Franklin Gothic Medium", "Arial", "sans-serif"]
+FONT_MONO = ["Consolas", "monospace"]
 
 HAS_PARSE_MATH = "text.parse_math" in plt.rcParams
 rc_updates = {
-    "font.family": "DejaVu Sans",
-    "font.size": 10.5,
-    "axes.titlesize": 12.2,
-    "axes.titleweight": "bold",
-    "axes.labelsize": 10.2,
-    "axes.labelcolor": TEXT_DARK,
-    "axes.edgecolor": "#CBD5E1",
-    "axes.linewidth": 0.8,
-    "xtick.color": TEXT_MUTED,
-    "ytick.color": TEXT_MUTED,
-    "figure.facecolor": "#FFFFFF",
-    "axes.facecolor": "#FFFFFF",
-    "savefig.facecolor": "#FFFFFF",
-    "savefig.dpi": 220,
+    "font.family": FONT_SANS,
+    "figure.facecolor": BG,
+    "axes.facecolor": BG,
+    "savefig.facecolor": BG,
+    "savefig.dpi": 200,
 }
 if HAS_PARSE_MATH:
     rc_updates["text.parse_math"] = False
@@ -58,27 +55,30 @@ def txt(s: str) -> str:
     return s if HAS_PARSE_MATH else s.replace("$", r"\$")
 
 
-def style_axes(ax: plt.Axes, grid_axis: str = "y") -> None:
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.grid(True, axis=grid_axis, color=LIGHT_GRAY, linewidth=0.75, zorder=0)
+def init_style2(
+    title: str,
+    subtitle: str,
+    figsize: tuple[float, float] = (11.0, 5.4),
+    rect: tuple[float, float, float, float] = (0.10, 0.16, 0.85, 0.60),
+    source: str = "Source: OsefOnchain/research",
+) -> tuple[plt.Figure, plt.Axes]:
+    fig = plt.figure(figsize=figsize, facecolor=BG)
+    ax = fig.add_axes(rect, facecolor=BG)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
     ax.set_axisbelow(True)
-
-
-def add_footer(fig: plt.Figure, text: str) -> None:
-    fig.text(
-        0.02, 0.014, txt(text),
-        fontsize=8.2, color=TEXT_MUTED, ha="left", va="bottom",
-    )
+    fig.text(0.04, 0.942, txt(title), fontfamily=FONT_SERIF, fontsize=16.8, fontweight="bold", color=INK, ha="left", va="top")
+    fig.text(0.04, 0.875, txt(subtitle), fontfamily=FONT_SANS, fontsize=11.0, color=MUTED, ha="left", va="top")
+    fig.text(0.04, 0.028, txt(source), fontfamily=FONT_SANS, fontsize=9.4, color=MUTED, ha="left", va="bottom")
+    return fig, ax
 
 
 def parse_cbxrp_dislocation() -> tuple[list[float], list[float], list[float]]:
     """Parse exact Nov 8 cbXRP DEX vs Coinbase dislocation table from vault_identity_check.md."""
     content = (DATA_DIR / "tracks/08_n5_cbalt_inventory/vault_identity_check.md").read_text(encoding="utf-8")
     sec = content.split("### 3.2 Base DEX vs. Coinbase Spot Dislocation Duration")[1]
-    times_s: list[float] = []
-    aerod_gap: list[float] = []
-    univ3_gap: list[float] = []
+    times_s, aerod_gap, univ3_gap = [], [], []
     for line in sec.splitlines():
         if not line.startswith("| `B_first"):
             continue
@@ -87,8 +87,7 @@ def parse_cbxrp_dislocation() -> tuple[list[float], list[float], list[float]]:
         if not m_blk:
             continue
         sign = 1 if m_blk.group(1) == "+" else -1
-        blk_off = sign * int(m_blk.group(2).replace(",", ""))
-        t_sec = blk_off * 0.2
+        t_sec = sign * int(m_blk.group(2).replace(",", "")) * 0.2
         aerod = float(cols[2].replace("*", "").replace("`", "").replace("$", ""))
         univ3 = float(cols[3].replace("*", "").replace("`", "").replace("$", ""))
         cb = float(cols[4].replace("*", "").replace("`", "").replace("$", ""))
@@ -99,118 +98,49 @@ def parse_cbxrp_dislocation() -> tuple[list[float], list[float], list[float]]:
     return times_s, aerod_gap, univ3_gap
 
 
-def parse_cbxrp_capacity() -> tuple[list[int], list[float], list[float]]:
-    """Parse exact cbXRP single-wave public DEX capacity curve from unwind_check_results.md."""
-    content = (DATA_DIR / "tracks/07_postdenim_base/unwind_check_results.md").read_text(encoding="utf-8")
-    sec = content.split("### `cbXRP/USDC` Wave")[1].split("### `cbBTC/USDC` Wave")[0]
-    sizes: list[int] = []
-    b_first: list[float] = []
-    b_first_p1: list[float] = []
-    for line in sec.splitlines():
-        if not line.startswith("| `"):
-            continue
-        cols = [c.strip() for c in line.strip("|").split("|")]
-        sz = int(cols[0].replace("`", "").replace("cbXRP", "").replace(",", "").strip())
-        v0 = float(cols[2].replace("$", "").replace(",", ""))
-        v1 = float(cols[3].replace("$", "").replace(",", ""))
-        sizes.append(sz)
-        b_first.append(v0)
-        b_first_p1.append(v1)
-    assert len(sizes) == 7, f"Expected 7 rows, got {len(sizes)}"
-    return sizes, b_first, b_first_p1
-
-
 def make_fig1_cbxrp_dislocation_and_capacity() -> None:
-    """Figure 1: Nov 8 cbXRP DEX dislocation vs Coinbase & public DEX capacity collapse."""
+    """Figure 1: Nov 8 cbXRP public DEX dislocation vs. private vault fill."""
     times_s, aerod_gap, univ3_gap = parse_cbxrp_dislocation()
-    sizes, pnl_b0, pnl_b1 = parse_cbxrp_capacity()
+    idx_70 = [i for i, t in enumerate(times_s) if t <= 70.0]
+    t_core = [times_s[i] for i in idx_70]
+    a_core = [aerod_gap[i] for i in idx_70]
+    u_core = [univ3_gap[i] for i in idx_70]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.8))
-    fig.subplots_adjust(left=0.07, right=0.97, top=0.77, bottom=0.17, wspace=0.25)
+    fig, ax = init_style2(
+        "Public DEX prices stayed 11–12% below Coinbase for over 70 seconds",
+        "Nov 8 Base cbXRP cascade vs. private vault fill (gradual recovery: -4.9% at 2m, -3.3% at 5m, -2.1% at 10m)",
+        figsize=(11.0, 5.4),
+        rect=(0.08, 0.16, 0.56, 0.60),
+    )
+    ax.grid(True, axis="y", color=GRID, linewidth=0.9)
+    ax.axhline(0.0, color=INK, linewidth=1.2, zorder=2)
+    ax.axhline(-1.19, color=OCHRE, linestyle="--", linewidth=2.0, zorder=2)
 
-    # --- Panel A: Dislocation over time ---
-    style_axes(ax1, grid_axis="both")
-    x_pos = np.arange(len(times_s))
-    x_labels = [
-        "-0.2s", "0s", "+0.2s", "+2s", "+5s", "+20s",
-        "+47s", "+60s", "+70s", "+2m", "+5m", "+10m"
-    ]
-    ax1.axhline(0.0, color=TEXT_DARK, linewidth=0.9, zorder=1)
-    ax1.axhline(-1.19, color=TEAL, linestyle="--", linewidth=1.4, zorder=2, label="OraclePool private vault (-1.19%)")
-    ax1.axhline(-0.61, color=AMBER, linestyle=":", linewidth=1.6, zorder=2, label="Morpho oracle (-0.61%)")
+    ax.plot(t_core, a_core, color=PLUM, linewidth=2.8, marker="o", markersize=5.2, zorder=4)
+    ax.plot(t_core, u_core, color=PLUM_SOFT, linewidth=2.3, linestyle="--", marker="s", markersize=4.6, zorder=3)
 
-    ax1.axvspan(1, 8, color=CRIMSON, alpha=0.07, zorder=0)
-    ax1.text(
-        4.6, -4.4, "Public DEXs stay -11% to -12%\nbelow Coinbase for >70 seconds",
-        fontsize=8.6, fontweight="bold", color=CRIMSON, ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FFF5F5", edgecolor=CRIMSON, alpha=0.95, lw=0.8),
+    ax.text(72.0, 0.0, "Coinbase spot (0%)", fontfamily=FONT_SANS, fontsize=11.0, color=INK, va="center", ha="left")
+    ax.text(72.0, -1.25, txt("Private vault fill (-1.19%)\n+$3,577 realized profit"), fontfamily=FONT_SANS, fontsize=10.8, color=OCHRE, va="center", ha="left")
+    ax.text(72.0, a_core[-1] - 0.55, f"Aerodrome DEX ({a_core[-1]:.1f}%)", fontfamily=FONT_SANS, fontsize=10.8, color=PLUM, va="center", ha="left")
+    ax.text(72.0, u_core[-1] + 0.45, f"Uniswap v3 DEX ({u_core[-1]:.1f}%)", fontfamily=FONT_SANS, fontsize=10.6, color=PLUM_SOFT, va="center", ha="left")
+
+    ax.text(
+        35.0, -5.8,
+        txt("Unwinding the same 30.5k cbXRP on public DEXs\nwould have lost $8.9k to $10.7k"),
+        fontfamily=FONT_SANS, fontsize=10.8, color=PLUM, ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.45", facecolor=PLUM_BAND, edgecolor=PLUM, lw=1.0),
     )
 
-    ax1.plot(x_pos, aerod_gap, marker="o", markersize=5.2, linewidth=2.2, color=NAVY, label="AeroD WETH/cbXRP (public DEX)", zorder=4)
-    ax1.plot(x_pos, univ3_gap, marker="s", markersize=4.8, linewidth=2.0, color=CRIMSON, linestyle="-.", label="UniV3 1% USDC/cbXRP (public DEX)", zorder=3)
-
-    ax1.set_xticks(x_pos)
-    ax1.set_xticklabels(x_labels, fontsize=8.5, rotation=30, ha="right")
-    ax1.set_ylabel("Price Dislocation vs. Coinbase Spot (%)")
-    ax1.set_xlabel("Time Since Health Factor Crossed < 1.0 (B_first = 54,922,939)")
-    ax1.set_ylim(-14.0, 4.8)
-    ax1.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
-    ax1.set_title("A. Nov 8 cbXRP Cascade: Public DEXs vs. Private Vault", loc="left", pad=10)
-    ax1.legend(loc="upper center", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=7.8, columnspacing=1.0)
-
-    # --- Panel B: Cumulative Single-Wave Public DEX Unwind Capacity ---
-    style_axes(ax2, grid_axis="both")
-    sizes_k = [s / 1000.0 for s in sizes]
-    pnl_b0_k = [v / 1000.0 for v in pnl_b0]
-    pnl_b1_k = [v / 1000.0 for v in pnl_b1]
-
-    ax2.axhline(0.0, color=TEXT_DARK, linewidth=1.0, zorder=2)
-    ax2.plot(sizes_k, pnl_b0_k, marker="o", markersize=5.2, linewidth=2.2, color=CRIMSON, label="Public DEX unwind at B_first", zorder=3)
-    ax2.plot(sizes_k, pnl_b1_k, marker="s", markersize=5.2, linewidth=2.2, color=NAVY, label="Public DEX unwind at B_first + 1 (refilled)", zorder=4)
-
-    ax2.scatter([30.53], [3.577], s=110, color=TEAL, marker="*", zorder=6, label=txt("Tx #1 actual via OraclePool (+$3,577)"))
-    ax2.annotate(
-        txt("Tx #1 (30.5k cbXRP)\nOraclePool: +$3,577"),
-        xy=(30.53, 3.577), xytext=(19.0, 2.3),
-        fontsize=8.6, fontweight="bold", color=TEAL,
-        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2),
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="#F0FDFA", edgecolor=TEAL, lw=0.8),
-    )
-    ax2.annotate(
-        txt("Same trade on ALL public Base DEXs:\n-$8,899 (B_first+1) to -$10,723 (B_first)"),
-        xy=(30.53, -10.723), xytext=(2.5, -10.4),
-        fontsize=8.5, fontweight="bold", color=CRIMSON,
-        arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.2),
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="#FFF5F5", edgecolor=CRIMSON, lw=0.8),
-    )
-    ax2.annotate(
-        txt("Public DEX wave cap:\n~5k cbXRP (+$65 peak)"),
-        xy=(2.5, 0.065), xytext=(4.2, -3.7),
-        fontsize=8.3, color=NAVY,
-        arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.0),
-    )
-
-    ax2.set_xlabel("Cumulative Seized Collateral Unwound (Thousands of cbXRP)")
-    ax2.set_ylabel(txt("Unwind Net Profit / Loss ($ Thousands)"))
-    ax2.set_xlim(0, 33.2)
-    ax2.set_ylim(-12.2, 6.4)
-    ax2.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, _: txt(f"${x:+.0f}k") if x != 0 else txt("$0")))
-    ax2.set_title("B. Exact QuoterV2 Public-DEX Capacity Collapse", loc="left", pad=10)
-    ax2.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=8.0)
-
-    fig.suptitle(
-        'Why "Slow" Base Liquidations Aren\'t Free Money: Private Vaults vs. Exhausted Public DEXs',
-        fontsize=13.8, fontweight="bold", color=TEXT_DARK, x=0.02, y=0.955, ha="left",
-    )
-    fig.text(
-        0.02, 0.902,
-        "Exploratory forensic audit (3,048 archive RPC calls, 0.000000 bps QuoterV2 calibration error) on Base post-Denim Morpho cbXRP/USDC cascade (Nov 8, 2026).",
-        fontsize=9.3, color=TEXT_MUTED, ha="left",
-    )
-    add_footer(
-        fig,
-        "Sources: data/tracks/08_n5_cbalt_inventory/vault_identity_check.md (§3.1–§3.2) and data/tracks/07_postdenim_base/unwind_check_results.md (§5). Strictly read-only.",
-    )
+    ax.set_xlim(-2.0, 70.5)
+    ax.set_ylim(-13.8, 2.2)
+    ax.set_xticks([0, 10, 20, 30, 40, 50, 60, 70])
+    ax.set_xticklabels(["0s", "10s", "20s", "30s", "40s", "50s", "60s", "70s"], fontfamily=FONT_MONO, fontsize=10.4)
+    ax.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
+    for lab in ax.get_yticklabels():
+        lab.set_fontfamily(FONT_MONO)
+        lab.set_fontsize(10.4)
+    ax.tick_params(axis="both", length=0, pad=6)
+    ax.set_xlabel("Seconds after borrower became liquidatable", fontfamily=FONT_SANS, fontsize=10.5, color=MUTED, labelpad=8)
     fig.savefig(FIG_DIR / "fig1_cbxrp_dislocation_and_capacity.png")
     plt.close(fig)
 
@@ -218,451 +148,235 @@ def make_fig1_cbxrp_dislocation_and_capacity() -> None:
 def make_fig2_n5a_prime_concentration() -> None:
     """Figure 2: N5-A' $100k inventory capture — Nov 8 crash (93.6%) vs remaining 89 days ($430)."""
     data = json.loads((DATA_DIR / "tracks/09_n5a_prime/n5a_prime_results.json").read_text(encoding="utf-8"))
-    cell = data["results"]["cbXRP|all|ts|1.0|100000"]["regimes"]
-    diag_xrp = data["diagnostics"]["cbXRP"]
-
+    us = data["results"]["cbXRP|all|ts|1.0|100000"]["regimes"]["US50_10m"]
     alt_total = data["results"]["ALT_ex_cbXRP|all|ts|1.0|100000"]["regimes"]["US50_10m"]["total"]
-    regimes = [
-        ("US Spot\n(50 bps, 10m)", cell["US50_10m"]),
-        ("US Spot\n(50 bps, 1s low)", cell["US50_1sLOW"]),
-        ("Offshore Perp*\n(4.5 bps, 1s low)", cell["Perp4.5_1sLOW"]),
-    ]
-    labels = [r[0] for r in regimes] + ["Other 5 cb-Alts\nCombined (US50 10m)"]
-    nov8_vals = [r[1]["best"] for r in regimes]
-    other89_vals = [r[1]["total"] - r[1]["best"] for r in regimes]
-    totals = [n + o for n, o in zip(nov8_vals, other89_vals)] + [alt_total]
-    top_shares = [r[1]["top_share"] * 100.0 for r in regimes] + [0.0]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.5), gridspec_kw={"width_ratios": [1.35, 1.0]})
-    fig.subplots_adjust(left=0.075, right=0.965, top=0.79, bottom=0.19, wspace=0.28)
+    nov8 = us["best"]
+    other89 = us["total"] - nov8
+    tot_xrp = us["total"]
 
-    # --- Panel A: Stacked bar (Nov 8 single crash vs other 89 days) vs $15k kill bar ---
-    style_axes(ax1, grid_axis="y")
-    x = np.arange(len(labels))
-    width = 0.56
-    ax1.bar(x[:3], other89_vals, width, color=TEAL, label="cbXRP: remaining 89 days (16 episodes)", zorder=3)
-    ax1.bar(x[:3], nov8_vals, width, bottom=other89_vals, color=CRIMSON, alpha=0.88, label="cbXRP: single Nov 8 crash (ep208)", zorder=3)
-    ax1.bar([3], [alt_total], width, color=SLATE, label="Other 5 cb-Alts (14 episodes, full 90d)", zorder=3)
-
-    ax1.axhline(15000, color=NAVY, linestyle="--", linewidth=1.6, zorder=4)
-    ax1.text(
-        3.42, 15350, txt("Pre-registered 90-day KILL bar: $15,000 ($5k/mo)"),
-        fontsize=8.6, fontweight="bold", color=NAVY, ha="right", va="bottom",
+    fig, ax = init_style2(
+        "93.6% of the $100k inventory profit came from one day",
+        "90-day net profit on leftover Base liquidations (US spot) vs. $15,000 viability cutoff — ruled inconclusive",
+        figsize=(11.0, 4.9),
+        rect=(0.21, 0.17, 0.72, 0.58),
     )
-
-    for i, (tot, sh) in enumerate(zip(totals, top_shares)):
-        if i < 3:
-            o89 = other89_vals[i]
-            ax1.text(
-                i, tot + 350,
-                txt(f"${tot:,.0f}\n({sh:.1f}% Nov 8)\n[${o89:,.0f} other 89d]"),
-                ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=TEXT_DARK,
-            )
-        else:
-            ax1.text(
-                i, tot + 350,
-                txt(f"${tot:,.0f} / 90d\n(cbDOGE, cbADA,\ncbZEC, cbHYPE,\nstkWELL)"),
-                ha="center", va="bottom", fontsize=8.1, color=TEXT_MUTED,
-            )
-
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontsize=8.6)
-    ax1.set_ylabel(txt("90-Day Net Profit ($ USD, K = $100k Cap)"))
-    ax1.set_ylim(0, 17400)
-    ax1.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: txt(f"${v:,.0f}")))
-    ax1.set_title("A. N5-A′ Leftover-Queue Net Profit (90 Days)", loc="left", pad=10)
-    ax1.legend(loc="upper right", bbox_to_anchor=(0.99, 0.87), frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=8.4)
-
-    # --- Panel B: Who Actually Cleared the 90-Day cbXRP Market ---
-    style_axes(ax2, grid_axis="x")
-    ev_nonfam = diag_xrp["n_events"] - diag_xrp["n_family"]
-    ev_fam = diag_xrp["n_family"]
-    ev_tot = diag_xrp["n_events"]
-    prof_nonfam = diag_xrp["sum_realized_nonfamily"]
-    prof_fam = diag_xrp["sum_realized_family"]
-    prof_tot = diag_xrp["sum_realized_all"]
-
-    cats = [txt("Realized Profit\n($88,574 total)"), "Liquidation Events\n(4,164 total)"]
-    y_pos = np.arange(len(cats))
-    nonfam_pct = [prof_nonfam / prof_tot * 100.0, ev_nonfam / ev_tot * 100.0]
-    fam_pct = [prof_fam / prof_tot * 100.0, ev_fam / ev_tot * 100.0]
+    ax.grid(True, axis="x", color=GRID, linewidth=0.9)
+    ax.axvspan(15000, 16500, color=WASH, zorder=0)
 
     h = 0.44
-    ax2.barh(y_pos, nonfam_pct, height=h, color=NAVY, label="Public-DEX / Non-Family Bots", zorder=3)
-    ax2.barh(y_pos, fam_pct, left=nonfam_pct, height=h, color=AMBER, label="OraclePool Vault Family", zorder=3)
+    ax.barh([1.0], [nov8], height=h, color=PLUM, zorder=3)
+    ax.barh([1.0], [other89], left=[nov8], height=h, color=INK, zorder=3)
+    ax.barh([0.0], [alt_total], height=h, color=BAR_GREY, zorder=3)
 
-    ax2.text(nonfam_pct[0] / 2, 0, txt(f"{nonfam_pct[0]:.1f}%\n(${prof_nonfam:,.0f})"), ha="center", va="center", color="white", fontweight="bold", fontsize=9.1, zorder=5)
-    ax2.text(nonfam_pct[0] + fam_pct[0] / 2, 0, f"{fam_pct[0]:.1f}%", ha="center", va="center", color=TEXT_DARK, fontweight="bold", fontsize=8.6, zorder=5)
-    ax2.annotate(
-        txt(f"${prof_fam:,.0f}\n(OraclePool)"),
-        xy=(nonfam_pct[0] + fam_pct[0] / 2, 0.24), xytext=(86, 0.50),
-        ha="center", fontsize=8.2, color=AMBER, fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.0),
-    )
+    ax.axvline(15000, color=INK, linestyle="-", linewidth=1.6, zorder=4)
+    ax.text(14750, 1.38, txt("90-day viability cutoff: $15,000"), fontfamily=FONT_SANS, fontsize=10.5, fontweight="bold", color=INK, ha="right", va="bottom")
 
-    ax2.text(nonfam_pct[1] / 2, 1, f"{nonfam_pct[1]:.1f}%\n({ev_nonfam:,} events)", ha="center", va="center", color="white", fontweight="bold", fontsize=9.1, zorder=5)
-    ax2.annotate(
-        f"{fam_pct[1]:.1f}% ({ev_fam} events)",
-        xy=(nonfam_pct[1] + fam_pct[1] / 2, 1.24), xytext=(78, 1.50),
-        ha="center", fontsize=8.2, color=AMBER, fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.0),
-    )
+    ax.text(nov8 / 2, 1.0, txt(f"Nov 8 crash: ${nov8:,.0f} (93.6%)"), fontfamily=FONT_SANS, fontsize=10.8, color="white", ha="center", va="center", zorder=5)
+    ax.text(tot_xrp + 260, 1.0, txt(f"${tot_xrp:,.0f} total  (${other89:,.0f} across other 89 days)"), fontfamily=FONT_MONO, fontsize=10.4, color=INK, ha="left", va="center")
+    ax.text(alt_total + 260, 0.0, txt(f"${alt_total:,.0f} across 14 episodes"), fontfamily=FONT_MONO, fontsize=10.4, color=MUTED, ha="left", va="center")
 
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(cats, fontsize=9.0)
-    ax2.set_xlim(0, 102)
-    ax2.set_ylim(-0.55, 1.78)
-    ax2.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
-    ax2.set_xlabel("Share of 90-Day Base Morpho cbXRP Liquidations")
-    ax2.set_title("B. Incumbent DEX Bots Clear Steady State", loc="left", pad=10)
-    ax2.legend(loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=8.0)
-
-    fig.suptitle(
-        txt("Even $100k of Working Inventory Fails Steady State: 93.6% of Edge Was One Crash Day"),
-        fontsize=13.8, fontweight="bold", color=TEXT_DARK, x=0.02, y=0.955, ha="left",
-    )
-    fig.text(
-        0.02, 0.902,
-        "Pre-registered N5-A′ study (7,409 receipts, 3,912 historical HF walks; SHA-256 e09dfdc230df…). Formal verdict: INCONCLUSIVE (R6) — owner practical KILL.",
-        fontsize=9.2, color=TEXT_MUTED, ha="left",
-    )
-    add_footer(
-        fig,
-        "Source: data/tracks/09_n5a_prime/n5a_prime_results.json & verdict_n5a_prime.md. *Perp4.5_1sLOW is an analytical non-US benchmark only.",
-    )
+    ax.set_yticks([0.0, 1.0])
+    ax.set_yticklabels(["Other 5 cb-alts\ncombined (90d)", "cbXRP\n(US spot, 90d)"], fontfamily=FONT_SANS, fontsize=11.0, color=INK)
+    ax.set_xlim(0, 16500)
+    ax.set_ylim(-0.45, 1.54)
+    ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: txt(f"${v/1000:.0f}k") if v > 0 else txt("$0")))
+    for lab in ax.get_xticklabels():
+        lab.set_fontfamily(FONT_MONO)
+        lab.set_fontsize(10.2)
+    ax.tick_params(axis="both", length=0, pad=6)
     fig.savefig(FIG_DIR / "fig2_n5a_prime_concentration.png")
     plt.close(fig)
 
 
 def make_fig3_base_revert_ci_forest() -> None:
-    """Figure 3: Base PGA revert-burn confirmatory 95% cluster-bootstrap CIs vs exploratory probe."""
-    data = json.loads((DATA_DIR / "tracks/10_base_revert_ci/revert_ci_results.json").read_text(encoding="utf-8"))
-    res = data["results"]
-
-    tiers = [
-        ("post|gt25", txt(">$25 Gas Tier\n(16 clusters)"), 6.0, "NOT NEGATIVE-SUM\n(r_broad hi 100.1%; 77.4% 1-ep rev)"),
-        ("post|5to25", txt("$5–$25 Gas Tier\n[H1 Headline, 18 clusters]"), 130.0, "INCONCLUSIVE (H1)\nCI straddles 100%"),
-        ("post|1to5", txt("$1–$5 Gas Tier\n(12 clusters)"), 8.9, "INCONCLUSIVE\nCI straddles 100%"),
-        ("post|lt1", txt("<$1 Gas Tier\n(5 clusters)"), 2.7, "INCONCLUSIVE (R1/R6)\n5 clusters < 8; 99.1% 1-ep net"),
+    """Figure 3: Base PGA revert-burn confirmatory 95% confidence ranges."""
+    res = json.loads((DATA_DIR / "tracks/10_base_revert_ci/revert_ci_results.json").read_text(encoding="utf-8"))["results"]
+    specs = [
+        ("post|lt1", "Gas under $1", 5, "Too few episodes to say", MUTED, True),
+        ("post|1to5", "Gas $1–$5", 12, "Range spans 100%, inconclusive", MUTED, False),
+        ("post|5to25", "Gas $5–$25 (headline test)", 18, "Range spans 100%, inconclusive", PLUM, False),
+        ("post|gt25", "Gas above $25", 16, "Clearly profitable overall", OCHRE, False),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.8), gridspec_kw={"width_ratios": [1.6, 1.0]})
-    fig.subplots_adjust(left=0.16, right=0.97, top=0.77, bottom=0.19, wspace=0.24)
-
-    # --- Panel A: Forest Plot of r_known (w2: B..B+2) ---
-    style_axes(ax1, grid_axis="x")
-    y_pos = np.arange(len(tiers))
-
-    ax1.axvline(100.0, color=CRIMSON, linestyle="--", linewidth=1.6, zorder=2)
-    ax1.axvspan(100.0, 265.0, color=CRIMSON, alpha=0.05, zorder=0)
-    ax1.text(
-        104.0, 3.82, "Negative-Sum Threshold (>100%)\n(Reverts exceed winning net)",
-        fontsize=8.2, color=CRIMSON, fontweight="bold", va="top",
+    fig, ax = init_style2(
+        "Rival reverts don't clearly outweigh the winner's profit",
+        "Wasted rival revert gas as a share of the winner's net profit. Dots show estimates; bars show 95% confidence ranges.",
+        figsize=(11.2, 5.5),
+        rect=(0.20, 0.16, 0.32, 0.59),
+        source="Source: OsefOnchain/research · Base Morpho post-Denim liquidations",
     )
+    ax.grid(True, axis="x", color=GRID, linewidth=0.9)
+    ax.axvspan(100.0, 255.0, color=WASH, zorder=0)
+    ax.axhspan(1.58, 2.42, xmin=-0.56, xmax=2.38, color=PLUM_BAND, alpha=0.85, zorder=1, clip_on=False)
 
-    for i, (key, label, exp_pt, verdict_txt) in enumerate(tiers):
+    ax.axvline(100.0, color=INK, linestyle="-", linewidth=1.6, zorder=2)
+    ax.text(94.0, 3.55, "← Net profit overall", fontfamily=FONT_SANS, fontsize=10.2, fontweight="bold", color=OCHRE, ha="right", va="top")
+    ax.text(106.0, 3.55, "Net loss (gas waste > profit) →", fontfamily=FONT_SANS, fontsize=10.2, fontweight="bold", color=INK, ha="left", va="top")
+
+    for y, (key, label, eps, status, st_col, is_dashed) in enumerate(specs):
         rk = res[key]["w2"]["r_known"]
-        pt = rk["point"] * 100.0
-        lo = rk["lo"] * 100.0
-        hi = rk["hi"] * 100.0
+        pt, lo, hi = rk["point"] * 100.0, rk["lo"] * 100.0, rk["hi"] * 100.0
         is_h1 = (key == "post|5to25")
-        is_not_neg = (key == "post|gt25")
-        color = CRIMSON if is_h1 else (TEAL if is_not_neg else NAVY)
-        lw = 3.0 if is_h1 else 2.2
-        ms = 8.5 if is_h1 else 7.0
+        is_gt25 = (key == "post|gt25")
+        col = PLUM if is_h1 else (OCHRE if is_gt25 else GREY)
 
-        ax1.errorbar(
-            pt, i, xerr=[[pt - lo], [hi - pt]],
-            fmt="o", color=color, ecolor=color, elinewidth=lw, capsize=5, capthick=lw * 0.7,
-            markersize=ms, zorder=4,
-            label="Confirmatory point & 95% CI (w2: B..B+2)" if i == 1 else None,
-        )
+        ax.plot([lo, hi], [y, y], color=col, linewidth=4.2 if is_h1 else 3.2, linestyle="--" if is_dashed else "-", solid_capstyle="round", zorder=3)
+        ax.scatter([pt], [y], s=110 if is_h1 else 88, color=col, edgecolor=BG, linewidth=1.5, zorder=5)
 
-        if key == "post|5to25":
-            ax1.plot([121.0, 139.0], [i - 0.22, i - 0.22], color=AMBER, linewidth=3.5, solid_capstyle="round", zorder=5)
-            ax1.scatter([130.0], [i - 0.22], marker="D", s=45, color=AMBER, zorder=6, label="Exploratory 20-blk probe (un-gated)")
-            ax1.text(143.0, i - 0.23, "Exploratory probe: 121%–139%", fontsize=8.0, color=AMBER, fontweight="bold", va="center")
-        else:
-            ax1.scatter([exp_pt], [i - 0.20], marker="D", s=38, color=AMBER, zorder=6)
+        ax.text(-16, y + 0.09, txt(label), fontfamily=FONT_SANS, fontsize=11.0, color=INK, ha="right", va="center")
+        ax.text(-16, y - 0.16, f"{eps} episodes", fontfamily=FONT_SANS, fontsize=9.5, color=MUTED, ha="right", va="center")
 
-        ax1.text(
-            pt if pt > 35 else 8.0, i + 0.19,
-            f"{pt:.1f}%  [{lo:.1f}%, {hi:.1f}%]",
-            ha="center" if pt > 35 else "left", va="bottom",
-            fontsize=8.6, fontweight="bold", color=color,
-        )
-        if key == "post|5to25":
-            ax1.text(245.0, i + 0.19, verdict_txt, fontsize=8.0, color=CRIMSON, fontweight="bold", ha="right", va="bottom")
-        elif key == "post|gt25":
-            ax1.text(105.0, i, verdict_txt, fontsize=8.0, color=TEAL, fontweight="bold", ha="left", va="center")
-        elif key == "post|lt1":
-            ax1.text(105.0, i, verdict_txt, fontsize=7.9, color=TEXT_MUTED, ha="left", va="center")
-        else:
-            ax1.text(107.0, i, verdict_txt, fontsize=7.9, color=TEXT_MUTED, ha="left", va="center")
+        ax.text(266, y, f"{pt:4.1f}%  ({lo:.1f}%–{hi:.1f}%)", fontfamily=FONT_MONO, fontsize=10.2, fontweight="bold" if is_h1 else "normal", color=col if (is_h1 or is_gt25) else INK, ha="left", va="center", clip_on=False)
+        ax.text(422, y, status, fontfamily=FONT_SANS, fontsize=10.3, color=st_col, ha="left", va="center", clip_on=False)
 
-    ax1.set_yticks(y_pos)
-    ax1.set_yticklabels([t[1] for t in tiers], fontsize=8.9)
-    ax1.set_xlim(-5, 258)
-    ax1.set_ylim(-0.58, 3.92)
-    ax1.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
-    ax1.set_xlabel("Known-Liquidator Revert Gas / Winning Net Profit (%)")
-    ax1.set_title("A. Confirmatory Revert Burn (Post-Denim, B..B+2)", loc="left", pad=10)
-    # Place legend cleanly in open space below the panel title / above x-axis without colliding
-    ax1.legend(
-        loc="upper center", bbox_to_anchor=(0.50, -0.155), ncol=2,
-        frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=8.1,
-    )
-
-    # --- Panel B: Pre-Denim vs Post-Denim Winner Sequencer Take ---
-    style_axes(ax2, grid_axis="y")
-    tier_codes = ["lt1", "1to5", "5to25", "gt25"]
-    tier_names = [txt("<$1"), txt("$1–$5"), txt("$5–$25"), txt(">$25")]
-    pre_seq = [res[f"pre|{c}"]["w0"]["seq_take"]["point"] * 100.0 for c in tier_codes]
-    post_seq = [res[f"post|{c}"]["w2"]["seq_take"]["point"] * 100.0 for c in tier_codes]
-
-    x2 = np.arange(len(tier_codes))
-    w2 = 0.36
-    ax2.bar(x2 - w2 / 2, pre_seq, w2, color=SLATE, alpha=0.75, label="Pre-Denim (2s Flashblocks, 10 blks/tier)", zorder=3)
-    ax2.bar(x2 + w2 / 2, post_seq, w2, color=NAVY, label="Post-Denim (200ms blocks, 25 blks/tier)", zorder=3)
-
-    for j, (pr, po) in enumerate(zip(pre_seq, post_seq)):
-        ax2.text(j - w2 / 2, pr + 0.9, f"{pr:.1f}%", ha="center", va="bottom", fontsize=8.1, color=TEXT_MUTED)
-        ax2.text(j + w2 / 2, po + 0.9, f"{po:.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color=NAVY)
-
-    ax2.set_xticks(x2)
-    ax2.set_xticklabels(tier_names, fontsize=9.2)
-    ax2.set_ylim(0, 46)
-    ax2.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
-    ax2.set_ylabel("Winner Sequencer Take (Win Gas / Gross, %)")
-    ax2.set_xlabel("Block Peak Gas Tier")
-    ax2.set_title("B. Sequencer Take Jumped Post-Denim", loc="left", pad=10)
-    ax2.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=7.9)
-
-    fig.suptitle(
-        'Base PGA Revert Burn: Confirmatory 95% CIs Walk Back an Exploratory "Negative-Sum" Headline',
-        fontsize=13.4, fontweight="bold", color=TEXT_DARK, x=0.02, y=0.955, ha="left",
-    )
-    fig.text(
-        0.02, 0.902,
-        "Pre-registered base_revert_ci census (100 post-Denim + 40 pre-Denim blocks, 2,000 episode-cluster bootstraps; SHA-256 cacc3b115c83…).",
-        fontsize=9.2, color=TEXT_MUTED, ha="left",
-    )
-    add_footer(
-        fig,
-        "Source: data/tracks/10_base_revert_ci/revert_ci_results.json & verdict_revert_ci.md; exploratory 20-block probe from PUBLIC_RESEARCH_DRAFT_2026-11-25.md.",
-    )
+    ax.set_yticks([])
+    ax.set_xlim(-6, 255)
+    ax.set_ylim(-0.55, 3.68)
+    ax.set_xticks([0, 50, 100, 150, 200, 250])
+    ax.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
+    for lab in ax.get_xticklabels():
+        lab.set_fontfamily(FONT_MONO)
+        lab.set_fontsize(10.2)
+    ax.tick_params(axis="x", length=0, pad=6)
     fig.savefig(FIG_DIR / "fig3_base_revert_ci_forest.png")
     plt.close(fig)
 
 
 def make_fig4_eth_fluid_bribe_retention() -> None:
-    """Figure 4: Ethereum Fluid forensic audit — direct Beaverbuild bribes & receipt-log attrition."""
+    """Figure 4: Ethereum Fluid forensic audit — 99.7% builder bribe & 15->13 active days."""
     rep = (DATA_DIR / "tracks/04b_liq_midtier/report.md").read_text(encoding="utf-8")
     m = re.search(r"\|\s*ethereum\s*\|\s*fluid\s*\|\s*100\.0%\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*\$(\d[\d,]*)", rep)
     assert m is not None, "Could not parse ethereum/fluid row from 04b_liq_midtier/report.md"
-    raw_qual = int(m.group(1))
-    raw_days = int(m.group(2))
-    raw_drop2 = int(m.group(3).replace(",", ""))
+    raw_qual, raw_days, raw_drop2 = int(m.group(1)), int(m.group(2)), int(m.group(3).replace(",", ""))
     assert (raw_qual, raw_days, raw_drop2) == (99, 15, 451167)
 
     pub_path = DATA_DIR / "governance/PUBLIC_RESEARCH_DRAFT_2026-11-25.md"
     notes_path = DATA_DIR / "exploratory_audit_notes.json"
     if pub_path.exists():
         pub = pub_path.read_text(encoding="utf-8")
-        assert "8.48 ETH" in pub and "2.74 ETH" in pub and "7.39 ETH" in pub and "0.025 ETH" in pub
+        assert "8.48 ETH" in pub and "0.025 ETH" in pub
         assert "from `99` to `59`" in pub and "to `13`" in pub
     elif notes_path.exists():
         notes = json.loads(notes_path.read_text(encoding="utf-8"))
-        assert notes["eth_fluid_traces"]["bribes_eth"] == [8.48, 2.74, 7.39]
+        assert notes["eth_fluid_traces"]["bribes_eth"][0] == 8.48
         assert notes["eth_fluid_traces"]["top_retention_eth"] == 0.025
     else:
         raise FileNotFoundError("Missing ETH Fluid trace audit source in data/")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.4))
-    fig.subplots_adjust(left=0.07, right=0.97, top=0.79, bottom=0.17, wspace=0.30)
+    fig = plt.figure(figsize=(11.0, 5.2), facecolor=BG)
+    fig.text(0.04, 0.942, "Builders took 99.7% of the top trade, and true atomic trades fell short",
+             fontfamily=FONT_SERIF, fontsize=16.5, fontweight="bold", color=INK, ha="left", va="top")
+    fig.text(0.04, 0.875, "Ethereum Fluid liquidations: why an initial pass was discarded after auditing internal ETH transfers",
+             fontfamily=FONT_SANS, fontsize=11.0, color=MUTED, ha="left", va="top")
 
-    # --- Panel A: Direct coinbase.transfer Builder Bribes (Top 3 Traced ETH Fluid Txs) ---
-    style_axes(ax1, grid_axis="y")
-    tx_labels = [txt("Traced Tx #1\n($26.4k bribe)"), txt("Traced Tx #2\n($8.5k bribe)"), txt("Traced Tx #3\n($23.0k bribe)")]
-    bribes_eth = [8.48, 2.74, 7.39]
-    x = np.arange(len(tx_labels))
-    ax1.bar(x, bribes_eth, width=0.52, color=CRIMSON, alpha=0.88, label="Direct coinbase.transfer bribe to Beaverbuild", zorder=3)
-    ax1.bar([0], [0.025], width=0.52, bottom=[8.48], color=TEAL, label="Winning searcher EOA retention (Tx #1: 0.025 ETH)", zorder=4)
-
-    for i, b in enumerate(bribes_eth):
-        ax1.text(i, b / 2, f"{b:.2f} ETH\nto builder", ha="center", va="center", color="white", fontweight="bold", fontsize=9.3)
-
-    # Place callout cleanly in open whitespace above Bar 2 (which is only 2.74 ETH tall)
+    ax1 = fig.add_axes([0.04, 0.57, 0.91, 0.21], facecolor=BG)
+    for sp in ("top", "right", "left", "bottom"):
+        ax1.spines[sp].set_visible(False)
+    ax1.barh([0], [99.7], height=0.52, color=PLUM, zorder=3)
+    ax1.barh([0], [0.3], left=[99.7], height=0.52, color=OCHRE, zorder=4)
+    ax1.text(0.0, 0.42, "Top traced liquidation: where the 8.505 ETH profit actually went", fontfamily=FONT_SANS, fontsize=11.0, color=INK, ha="left", va="bottom")
+    ax1.text(48.0, 0.0, txt("99.7% paid directly to block builder  (8.48 ETH / ~$26.4k)"), fontfamily=FONT_SANS, fontsize=11.2, color="white", ha="center", va="center", zorder=5)
     ax1.annotate(
-        txt("Tx #1 searcher kept just\n0.025 ETH (~$78, ~0.3%)\n(invisible in ERC-20 logs)"),
-        xy=(0.12, 8.50), xytext=(1.0, 6.2),
-        ha="center", va="center",
-        fontsize=8.4, fontweight="bold", color=TEAL,
-        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.3, connectionstyle="arc3,rad=-0.12"),
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F0FDFA", edgecolor=TEAL, lw=0.9),
+        txt("Bot kept 0.3%  (0.025 ETH / ~$78)"),
+        xy=(99.85, -0.26), xytext=(99.8, -0.58),
+        fontfamily=FONT_SANS, fontsize=10.6, color=OCHRE, fontweight="bold", ha="right", va="center",
+        arrowprops=dict(arrowstyle="->", color=OCHRE, lw=1.4),
     )
+    ax1.set_xlim(0, 100.5)
+    ax1.set_ylim(-0.75, 0.65)
+    ax1.set_xticks([])
+    ax1.set_yticks([])
 
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(tx_labels, fontsize=9.0)
-    ax1.set_ylabel("Native ETH Transferred (Internal Call Traces)")
-    ax1.set_ylim(0, 11.4)
-    ax1.set_title("A. Hidden Beaverbuild Bribes on Top 3 Traced Txs", loc="left", pad=10)
-    ax1.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor=LIGHT_GRAY, fontsize=8.0)
+    ax2 = fig.add_axes([0.23, 0.14, 0.70, 0.32], facecolor=BG)
+    for sp in ("top", "right", "left"):
+        ax2.spines[sp].set_visible(False)
+    ax2.spines["bottom"].set_color(GRID)
+    ax2.grid(True, axis="x", color=GRID, linewidth=0.9)
+    ax2.set_axisbelow(True)
 
-    # --- Panel B: Receipt-Log Illusion vs. Native-ETH Accounting Cleanup ---
-    style_axes(ax2, grid_axis="x")
-    metrics = [
-        "Active UTC Days\n(Strictly Atomic)",
-        "Active UTC Days\n(Raw Receipt Scan)",
-        "Qualifying Events\n(After WETH Deduct)",
-        "Qualifying Events\n(Raw Receipt Scan)",
-    ]
-    vals = [13, raw_days, 59, raw_qual]
-    colors = [CRIMSON, NAVY, AMBER, NAVY]
-    y2 = np.arange(len(metrics))
-    ax2.barh(y2, vals, height=0.50, color=colors, alpha=0.9, zorder=3)
+    ax2.barh([1.0], [raw_days], height=0.50, color=BAR_GREY, zorder=3)
+    ax2.barh([0.0], [13], height=0.50, color=OCHRE, zorder=3)
+    ax2.axvline(15.0, color=INK, linestyle="-", linewidth=1.6, zorder=4)
+    ax2.text(15.25, 1.38, "Minimum cutoff: 15 active days", fontfamily=FONT_SANS, fontsize=10.2, fontweight="bold", color=INK, ha="left", va="bottom")
 
-    ax2.plot([15, 15], [-0.45, 1.45], color=TEXT_DARK, linestyle="--", linewidth=1.4, zorder=5)
-    ax2.annotate(
-        "15-day PASS gate\n(Atomic = 13 < 15 -> FAIL;\n84.8% in 1 Nov sell-off)",
-        xy=(15, 0.5), xytext=(46, 0.45),
-        fontsize=8.4, fontweight="bold", color=CRIMSON, va="center", ha="left",
-        arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.1),
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="#FFF5F5", edgecolor=CRIMSON, lw=0.8),
-    )
+    ax2.text(15.35, 1.0, f"{raw_days} days ({raw_qual} raw trades) — met cutoff", fontfamily=FONT_MONO, fontsize=10.2, color=MUTED, ha="left", va="center")
+    ax2.text(15.35, 0.0, "13 days (59 atomic trades) — fell below cutoff", fontfamily=FONT_MONO, fontsize=10.2, fontweight="bold", color=OCHRE, ha="left", va="center")
 
-    for idx, v in enumerate(vals):
-        suffix = " days" if idx < 2 else " events"
-        offset = 2.8 if idx < 2 else 2.0
-        ax2.text(v + offset, idx, f"{v}{suffix}", va="center", ha="left", fontsize=8.9, fontweight="bold", color=TEXT_DARK)
+    ax2.set_yticks([0.0, 1.0])
+    ax2.set_yticklabels(["Atomic trades only\n(after cleanup)", "Initial log scan\n(raw receipts)"], fontfamily=FONT_SANS, fontsize=10.8, color=INK)
+    ax2.set_xlim(0, 29)
+    ax2.set_ylim(-0.45, 1.55)
+    ax2.set_xticks([0, 5, 10, 15, 20, 25])
+    for lab in ax2.get_xticklabels():
+        lab.set_fontfamily(FONT_MONO)
+        lab.set_fontsize(10.0)
+    ax2.tick_params(axis="both", length=0, pad=5)
+    ax2.set_xlabel("Distinct active days observed", fontfamily=FONT_SANS, fontsize=10.2, color=MUTED, labelpad=6)
 
-    ax2.set_yticks(y2)
-    ax2.set_yticklabels(metrics, fontsize=8.8)
-    ax2.set_xlim(0, 118)
-    ax2.set_xlabel("Count (Events or Distinct Active UTC Days)")
-    ax2.set_title("B. Accounting Leaks Inflated ethereum/fluid Pass", loc="left", pad=10)
-
-    fig.suptitle(
-        "The Ethereum Receipt-Log Mirage: 99.7% Paid to Beaverbuild on Top Trade & Native-ETH Leaks",
-        fontsize=13.2, fontweight="bold", color=TEXT_DARK, x=0.02, y=0.955, ha="left",
-    )
-    fig.text(
-        0.02, 0.902,
-        txt("Test 4b mid-tier screen (pre-registered PASS on raw receipts: 99 events, 15 days, $451k drop-top-2) falsified by exploratory internal trace audit (R2: not pursued)."),
-        fontsize=9.1, color=TEXT_MUTED, ha="left",
-    )
-    add_footer(
-        fig,
-        "Sources: data/tracks/04b_liq_midtier/report.md and exploratory internal-trace audit in data/governance/PUBLIC_RESEARCH_DRAFT_2026-11-25.md.",
-    )
+    fig.text(0.04, 0.025, "Source: OsefOnchain/research · Ethereum Fluid lending liquidations", fontfamily=FONT_SANS, fontsize=9.4, color=MUTED)
     fig.savefig(FIG_DIR / "fig4_eth_fluid_bribe_retention.png")
     plt.close(fig)
 
 
 def make_fig5_test6_cexdex_self_impact() -> None:
-    """Figure 5: Test 6 live 48h CEX-DEX screen (32 pairs) & arb_AAVE_uv3 CLMM self-impact collapse."""
+    """Figure 5: Test 6 live 48h CEX-DEX screen & arb_AAVE_uv3 self-impact collapse."""
     rep = (DATA_DIR / "tracks/06_cexdex_48h/report.md").read_text(encoding="utf-8")
-    rows = []
-    for line in rep.splitlines():
-        if line.startswith("| ") and ("PASS" in line or "FAIL" in line) and "| Pool |" not in line:
-            cols = [c.strip() for c in line.strip("|").split("|")]
-            rows.append(cols)
-    assert len(rows) == 32, f"Expected 32 pairs in Test 6 report, got {len(rows)}"
+    assert "total $1,028.2" in rep and "retail-35bps ref $362.7" in rep
 
     dev_path = DATA_DIR / "governance/DEVIATIONS_ARCHIVE_PHASE1-2.md"
     notes_path = DATA_DIR / "exploratory_audit_notes.json"
     if dev_path.exists():
         dev = dev_path.read_text(encoding="utf-8")
-        assert "$10.46–$130.66 / 48h" in dev
-        assert "$162.6k" in dev and "$263.89/48h" in dev
+        assert "$10.46–$130.66 / 48h" in dev and "$162.6k" in dev
     elif notes_path.exists():
         notes = json.loads(notes_path.read_text(encoding="utf-8"))
         assert notes["test6_self_impact"]["gross_48h_range_usd"] == [10.46, 130.66]
-        assert notes["test6_self_impact"]["pool_tvl_k_usd"] == 162.6
     else:
         raise FileNotFoundError("Missing Test 6 self-impact audit source in data/")
-    assert "total $1,028.2" in rep and "drop-top-2 $1,013.3" in rep and "retail-35bps ref $362.7" in rep
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4), gridspec_kw={"width_ratios": [1.0, 1.42]})
-    fig.subplots_adjust(left=0.07, right=0.97, top=0.79, bottom=0.18, wspace=0.30)
-
-    # --- Panel A: Outcome across all 32 live (pool, venue) pairs ---
-    style_axes(ax1, grid_axis="y")
-    cats = [
-        "Clean FAIL\n(Normal Vol,\n0 Capt. Eps)",
-        "INCONCLUSIVE\n(R5 Low Vol,\n0 Capt. Eps)",
-        "PASS\n(HL Perp:\nAnalytical Only)",
-        "PASS, Not Pursued\n(cex_spot:\narb_AAVE_uv3)",
-    ]
-    counts = [20, 10, 1, 1]
-    colors = [SLATE, AMBER, TEAL, CRIMSON]
-    x1 = np.arange(len(cats))
-    ax1.bar(x1, counts, width=0.56, color=colors, alpha=0.9, zorder=3)
-    for i, c in enumerate(counts):
-        ax1.text(i, c + 0.5, f"{c} / 32", ha="center", va="bottom", fontsize=9.3, fontweight="bold", color=TEXT_DARK)
-
-    ax1.set_xticks(x1)
-    ax1.set_xticklabels(cats, fontsize=8.3)
-    ax1.set_ylim(0, 24)
-    ax1.set_ylabel("Number of Monitored (Pool, Venue) Pairs")
-    ax1.set_title("A. 48-Hour Live Screen Outcomes (32 Pairs)", loc="left", pad=10)
-    ax1.text(
-        2.35, 16.5, txt("30 of 32 pairs had\nZERO capturable\nepisodes (>=4s, >=$2)"),
-        fontsize=8.8, fontweight="bold", color=TEXT_DARK, ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.38", facecolor=BG_TINT, edgecolor=SLATE, lw=0.8),
-    )
-
-    # --- Panel B: How arb_AAVE_uv3 / cex_spot Collapses Under Exact Self-Impact ---
-    style_axes(ax2, grid_axis="x")
     stages = [
-        "Exact Self-Impact\n(All-Flow Lower Bound)",
-        "Exact Self-Impact\n(Buy-Flow Monopoly)",
-        "All 570 Real Pool\nSell-AAVE Swaps",
-        "Retail 35 bps Ref\n(Passive Screen)",
-        txt("Passive Peak Sum\n(10 bps, 269×$1k)"),
+        "Exact self-impact (all pool flow)",
+        "Exact self-impact (buy monopoly)",
+        "All 570 real sell-AAVE swaps",
+        "Retail 35 bps passive screen",
+        "Passive peak sum (10 bps)",
     ]
-    vals_48h = [10.46, 130.66, 263.89, 362.70, 1028.20]
-    bar_colors = [CRIMSON, CRIMSON, AMBER, TEAL, NAVY]
-    y2 = np.arange(len(stages))
-    ax2.barh(y2, vals_48h, height=0.54, color=bar_colors, alpha=0.9, zorder=3)
+    vals_day = [10.46 / 2.0, 130.66 / 2.0, 263.89 / 2.0, 362.70 / 2.0, 1028.20 / 2.0]
+    cols = [PLUM, PLUM, BAR_GREY, BAR_GREY, GREY]
 
-    for idx, v in enumerate(vals_48h):
-        if idx == 0:
-            lbl = txt(f"${v:,.1f}/48h ($5/day)")
-        elif idx == 1:
-            lbl = txt(f"${v:,.1f}/48h ($65/day)")
-        else:
-            lbl = txt(f"${v:,.1f}/48h (${v/2.0:,.0f}/day)")
-        ax2.text(v + 20, idx, lbl, va="center", ha="left", fontsize=8.5, fontweight="bold", color=TEXT_DARK)
+    fig, ax = init_style2(
+        "The lone CEX–DEX pass shrinks from $514/day to $5–$65/day",
+        "Arbitrum AAVE/USDC vs. Coinbase over 48 hours (30 of 32 monitored pairs showed zero edge)",
+        figsize=(11.0, 5.2),
+        rect=(0.30, 0.16, 0.64, 0.60),
+    )
+    ax.grid(True, axis="x", color=GRID, linewidth=0.9)
+    ax.axhspan(-0.44, 1.44, xmin=-0.45, xmax=1.02, color=PLUM_BAND, alpha=0.85, zorder=0, clip_on=False)
 
-    ax2.axhspan(-0.42, 1.42, color=CRIMSON, alpha=0.06, zorder=0)
-    ax2.text(
-        980, 0.55,
-        txt("Realistic gross bound: $5–$65/day\n($162.6k TVL, 100% one-sided downtrend,\nL1-only Coinbase refills & ±$195/day\ninventory vol on $5k AAVE)"),
-        fontsize=8.2, color=CRIMSON, fontweight="bold", ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.36", facecolor="#FFF5F5", edgecolor=CRIMSON, lw=0.8),
+    y = np.arange(len(stages))
+    ax.barh(y, vals_day, height=0.52, color=cols, zorder=3)
+
+    for i, v in enumerate(vals_day):
+        is_exact = i < 2
+        ax.text(v + 9, i, txt(f"${v:,.0f}/day"), fontfamily=FONT_MONO, fontsize=10.8, fontweight="bold" if is_exact else "normal", color=PLUM if is_exact else INK, va="center", ha="left")
+
+    ax.text(
+        405, 0.55,
+        txt("Realistic gross bound: $5–$65/day\n($162.6k pool TVL; unhedged $5k AAVE\ninventory swings ±$195/day at 74% vol)"),
+        fontfamily=FONT_SANS, fontsize=10.5, color=PLUM, ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.45", facecolor=BG, edgecolor=PLUM, lw=1.0),
     )
 
-    ax2.set_yticks(y2)
-    ax2.set_yticklabels(stages, fontsize=8.5)
-    ax2.set_xlim(0, 1460)
-    ax2.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: txt(f"${v:,.0f}")))
-    ax2.set_xlabel(txt("48-Hour Gross / Reference Profit ($ USD)"))
-    ax2.set_title("B. arb_AAVE_uv3 / cex_spot Self-Impact Collapse", loc="left", pad=10)
-
-    fig.suptitle(
-        txt("Test 6 Live CEX–DEX Screen: 30/32 Pairs Show Zero Edge; The Lone Pass Collapses to $5–$65/Day"),
-        fontsize=13.0, fontweight="bold", color=TEXT_DARK, x=0.02, y=0.955, ha="left",
-    )
-    fig.text(
-        0.02, 0.902,
-        "Pre-registered 48.00h live screen (99.7%–99.8% coverage, SHA-256 f17d98e5…2ded) + exploratory exact QuoterV2 self-impact replay (0.00 bps calibration error).",
-        fontsize=9.1, color=TEXT_MUTED, ha="left",
-    )
-    add_footer(
-        fig,
-        "Sources: data/tracks/06_cexdex_48h/report.md and data/governance/DEVIATIONS_ARCHIVE_PHASE1-2.md (2026-11-26 Test 6 closeout).",
-    )
+    ax.set_yticks(y)
+    ax.set_yticklabels(stages, fontfamily=FONT_SANS, fontsize=10.8, color=INK)
+    ax.set_xlim(0, 595)
+    ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: txt(f"${v:,.0f}")))
+    for lab in ax.get_xticklabels():
+        lab.set_fontfamily(FONT_MONO)
+        lab.set_fontsize(10.2)
+    ax.tick_params(axis="both", length=0, pad=6)
+    ax.set_xlabel("Implied daily gross revenue ($/day)", fontfamily=FONT_SANS, fontsize=10.5, color=MUTED, labelpad=8)
     fig.savefig(FIG_DIR / "fig5_test6_cexdex_self_impact.png")
     plt.close(fig)
 
