@@ -168,6 +168,6 @@ Put together, these ten pre-registered tracks and six exploratory audits close t
 
 ### Reproducibility
 
-All pre-registrations, SHA-256 manifests, raw JSON outputs, spot checks, and verdict logs live read-only in `data/` (`python scripts/verify_data_integrity.py` checks 71/71 hashes). All five charts and both tables in this post are regenerated directly from `data/` by `scripts/generate_article1_charts.py` and `scripts/generate_article1_tables.py`.
+All published verdicts, reports, raw JSON outputs, spot checks, and SHA-256 checksums for this article live read-only in [`OsefOnchain/research`](https://github.com/OsefOnchain/research) (`python scripts/verify_data_integrity.py` verifies all 14 published data files against `data/DATA_MANIFEST.sha256`). All five charts and both tables in this post are regenerated directly from `data/` by `scripts/generate_article1_charts.py` and `scripts/generate_article1_tables.py`.
 
 *Next: Article 2 moves off-chain to US-regulated prediction markets (`PM-1`, `PM-2`, `PM-3`, `F1`, `F2`), covering Kalshi passive market making across 26,832 settled markets and a 72-hour keyless cross-venue screen against Polymarket US.*
