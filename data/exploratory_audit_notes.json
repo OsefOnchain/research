@@ -50,5 +50,32 @@
       5,
       65
     ]
+  },
+  "article2_prechecks": {
+    "pm3_deribit": {
+      "kalshi_strikes_total": 585,
+      "daily_weekly_strikes": 511,
+      "strikes_ge_3c_edge": 0,
+      "median_abs_gap_cents": 0.5,
+      "median_spread_cents": 1.0,
+      "poly_us_markets": 45
+    },
+    "f1_aaa_gas": {
+      "daily_prints": 121,
+      "oos_trades": 32,
+      "oos_events": 15,
+      "profitable_events": 5,
+      "oos_mean_cents_per_trade": -11.62
+    },
+    "f2_weekend_iv": {
+      "btc_realized_weekday_pct": 47.3,
+      "btc_realized_weekend_pct": 32.1,
+      "btc_realized_ratio": 0.68,
+      "eth_realized_ratio": 0.77,
+      "btc_kalshi_fri_iv_pct": 54.4,
+      "btc_kalshi_sat_iv_pct": 34.7,
+      "eth_kalshi_fri_iv_pct": 62.5,
+      "eth_kalshi_sat_iv_pct": 41.9
+    }
   }
 }

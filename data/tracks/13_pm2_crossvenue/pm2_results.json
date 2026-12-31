@@ -1,0 +1,383 @@
+{
+  "ambiguous_failure_mode_1": {
+    "ambiguous_flow_fills": 1,
+    "ambiguous_hurdle_pos_rate_pct": 0.0013,
+    "ambiguous_hurdle_pos_snaps": 2,
+    "ambiguous_stock": {
+      "hold_to_maturity_return_pct": "0.0000",
+      "n_stock_directions": 0,
+      "total_stock_cost_usd": "0.00",
+      "total_stock_pi_net_usd": "0.0000"
+    },
+    "ambiguous_valid_snaps": 155595,
+    "identical_flow_fills": 0,
+    "identical_hurdle_pos_rate_pct": 0.0002,
+    "identical_hurdle_pos_snaps": 2,
+    "identical_valid_snaps": 1069327
+  },
+  "analyzed_utc": "2026-12-03T22:52:13.191891+00:00",
+  "effective_verdict": "INVALID_RUN (FAIL)",
+  "experiment_id": "PM-2",
+  "kalshi_intravenue_side_channel": {
+    "by_kind": {
+      "exhaustive_ask_sum": 28
+    },
+    "max_single_violation_usd": 0.98302,
+    "n_bins_evaluated": 3568,
+    "n_violations": 28,
+    "sample_violations": [
+      {
+        "cost_with_fees": "9.906990",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.093010",
+        "q": 10
+      },
+      {
+        "cost_with_fees": "9.888530",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.111470",
+        "q": 10
+      },
+      {
+        "cost_with_fees": "99.398480",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.601520",
+        "q": 100
+      },
+      {
+        "cost_with_fees": "0.997600",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.002400",
+        "q": 1
+      },
+      {
+        "cost_with_fees": "0.997600",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.002400",
+        "q": 1
+      },
+      {
+        "cost_with_fees": "49.974550",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.025450",
+        "q": 50
+      },
+      {
+        "cost_with_fees": "9.962160",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.037840",
+        "q": 10
+      },
+      {
+        "cost_with_fees": "99.016980",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.983020",
+        "q": 100
+      },
+      {
+        "cost_with_fees": "99.441600",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.558400",
+        "q": 100
+      },
+      {
+        "cost_with_fees": "9.946430",
+        "detail": "all_28_outcomes",
+        "event_ticker": "KXBTCY-27JAN0100",
+        "kind": "exhaustive_ask_sum",
+        "net_profit": "0.053570",
+        "q": 10
+      }
+    ]
+  },
+  "legging_risk_audit": {
+    "median_kalshi_adverse_cents": 0.0,
+    "median_poly_adverse_cents": 2.44,
+    "moved_leg_counts": {
+      "Both": 0,
+      "Kalshi": 0,
+      "Neither": 0,
+      "PolyUS": 1
+    },
+    "n_1snap_vanished": 1,
+    "n_candidate_runs_started": 2,
+    "run_duration_s_max": 0.0,
+    "run_duration_s_median": 0.0
+  },
+  "manifest_verified": {
+    "PREREG_PM2_CROSSVENUE.md": "53ecedcb8f705c97e4eb6a0031d56dc910b6cb87854d311717212de61504fb2a",
+    "analyze_pm2.py": "6bc7db9cf498d44f3f23d1b6afbd6418db043219724b4e4161bbcf5d6e827544",
+    "log_pm2.py": "fafb910f64f35150c8ff206d88aabb4758c8aa043b07e5e0ed04cd412c635581",
+    "pairs_pm2.json": "008a1a58493888a842c80774c92101a68e0518c1fad935061866d785941b5b61",
+    "pm2_math.py": "38b9456eefd9b5af7a3fde836c2fd2984d5f3d7063eccfc0189bd65094955433",
+    "spot_check_pm2.py": "5b1d0ee3dffa14c2472f130c562bf50f140ac787a9d880c3b00ee9e1315dd728",
+    "status_pm2.py": "13d03123249835a077cec2c698a16b8a1ba6c9d1a99791a33e92741d117792a8",
+    "test_pm2.py": "ca393ca02919de2ae2dde5bca388847c55d77d0147963fed171c6450e2cab00c"
+  },
+  "primary_verdict": {
+    "crypto_subcohort_verdict": null,
+    "gate1_rocl_pass": false,
+    "gate2_r6_pass": false,
+    "gate3_breadth_pass": false,
+    "gate4_loo_pass": false,
+    "loo_drop_bucket_idx": null,
+    "loo_drop_bucket_rocl_pct": "0.0000",
+    "loo_drop_pair_id": null,
+    "loo_drop_pair_rocl_pct": "0.0000",
+    "max_event_share_pct": "0.00",
+    "max_event_ticker": null,
+    "monthly_usd_50k": "0.00",
+    "n_qualifying_buckets_ge_2p5pct": 0,
+    "n_qualifying_events_ge_5pct": 0,
+    "portfolio_50k_segmented": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "rocl_port_50k_pct": "0.0000",
+    "verdict": "FAIL"
+  },
+  "r5_btc_vol_context": {
+    "available": true,
+    "n_ref_windows": 360,
+    "obs_annual_vol": 0.8614509899096309,
+    "percentile": 96.66666666666667,
+    "ref_median_vol": 0.36358083376146416,
+    "ref_p25_vol": 0.2984830231646866
+  },
+  "sensitivities": {
+    "exclude_fed_tail_nuance": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "kalshi_per_level_ceil": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "poly_api_promo_30pct_descriptive": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "poly_web_tier1_0p11": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "pooled_50k": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": true,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "scaling_100k_pooled": {
+      "bankroll_usd": "100000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": true,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "scaling_100k_segmented": {
+      "bankroll_usd": "100000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    },
+    "tau_62s_3snaps": {
+      "bankroll_usd": "50000.00",
+      "binding_constraint": "none",
+      "daily_ss_usd": "0.0000",
+      "monthly_usd": "0.00",
+      "n_fills_admitted": 0,
+      "n_fills_raw": 0,
+      "pooled": false,
+      "rocl_annual_pct": "0.0000",
+      "total_pi_admitted_usd": "0.0000",
+      "used_ss_kalshi_usd": "0.00",
+      "used_ss_poly_usd": "0.00",
+      "util_kalshi_pct": "0.00",
+      "util_poly_pct": "0.00",
+      "valid_days": "2.807439"
+    }
+  },
+  "stock_descriptive": {
+    "hold_to_maturity_return_pct": "0.0000",
+    "n_stock_directions": 0,
+    "total_stock_cost_usd": "0.00",
+    "total_stock_pi_net_usd": "0.0000"
+  },
+  "validity_gates": {
+    "active_hours": 67.3785296946764,
+    "all_validity_gates_pass": false,
+    "downtime_s": 12222.437031030655,
+    "end_utc": 1796301986.797,
+    "gate_duration_pass": false,
+    "gate_sync_pass": false,
+    "gate_tier_a_pass": false,
+    "gate_tier_b_pass": true,
+    "per_pair_lowest_10_valid_pct": [
+      [
+        "KXOSCARNOMPIC-27-FJO::tac-oscars-nom-2027-01-31-bestpic-fjord",
+        68.73498799039231,
+        4996
+      ],
+      [
+        "KXTOPARTISTUSA-26-WEE::ccrc-sptfy-1-artst-us-yr-2026-thewee",
+        69.00510204081633,
+        3920
+      ],
+      [
+        "KX1ALBUM-26DEC-RUA::ccpc-bilbrd-1album-any2026-rauale",
+        69.01889827100925,
+        4974
+      ],
+      [
+        "KXTOPARTISTUSA-26-BEY::ccrc-sptfy-1-artst-us-yr-2026-beyonc",
+        69.0834822568292,
+        3917
+      ],
+      [
+        "KXTOPARTISTUSA-26-SAB::ccrc-sptfy-1-artst-us-yr-2026-sabcar",
+        69.43802925327175,
+        3897
+      ],
+      [
+        "KXTIME-26-PET::tpoyc-2026-petmag",
+        69.44994064107638,
+        5054
+      ],
+      [
+        "KX1ALBUM-26DEC-LOL::ccpc-bilbrd-1album-any2026-lolyou",
+        69.53615556005671,
+        4937
+      ],
+      [
+        "KXTOPARTISTUSA-26-CHA::ccrc-sptfy-1-artst-us-yr-2026-charoa",
+        69.6611909650924,
+        3896
+      ],
+      [
+        "KX1ALBUM-26DEC-XCX::ccpc-bilbrd-1album-any2026-chaxcx",
+        69.75560081466395,
+        4910
+      ],
+      [
+        "KX1ALBUM-26DEC-MEG::ccpc-bilbrd-1album-any2026-megsta",
+        70.19664072101598,
+        4882
+      ]
+    ],
+    "start_utc": 1796047201.653068,
+    "sync_pass_pct": 84.56246664747495,
+    "tier_a_coverage_pct": 90.50085878511666,
+    "tier_b_coverage_pct": 90.81684298010858,
+    "total_snapshots": 1448541,
+    "valid_days": "2.807439",
+    "valid_snapshots": 1224922,
+    "wall_hours": 70.77365109218492
+  }
+}

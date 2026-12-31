@@ -1,0 +1,35 @@
+{
+  "source": "pm2_live.sqlite (SHA-256 842d8487d5e041474dc69d3d4bc8f8a7db46cfec897a4dcbe7237c942b91f00c)",
+  "identical_valid_snapshots": 1069327,
+  "gross_lt_1_00_direction_snapshots_total": 84514,
+  "gross_edge_buckets": {
+    "lt_1c": 16948,
+    "1c_to_2c": 53844,
+    "2c_to_3c": 8816,
+    "3c_to_5c": 3364,
+    "ge_5c": 1542
+  },
+  "hurdle_positive_identical_snapshots": [
+    {
+      "pair_id": "KXMEASLES-26-7500::dccc-measles-us-2026-12-31-gt7500",
+      "direction": "YES_P+NO_K",
+      "ts_utc": 1796070759.3129196,
+      "poly_yes_ask": "0.8800",
+      "kalshi_no_ask": "0.0800",
+      "q_best": 48,
+      "pi_net_usd": 1.32,
+      "e_q_usd": 0.45078023750136986
+    },
+    {
+      "pair_id": "KXMEASLES-26-7500::dccc-measles-us-2026-12-31-gt7500",
+      "direction": "YES_P+NO_K",
+      "ts_utc": 1796246675.3084314,
+      "poly_yes_ask": "0.8400",
+      "kalshi_no_ask": "0.0800",
+      "q_best": 19,
+      "pi_net_usd": 1.0018,
+      "e_q_usd": 0.6817185984645754
+    }
+  ],
+  "notes": "Top gross crossings >= 3c (up to 13c on KXAAAGASMIN-26DEC31-3.20) had 0.01-0.02 contract depth; both hurdle-positive snapshots vanished before the next >=31s uncached poll."
+}
