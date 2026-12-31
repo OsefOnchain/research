@@ -1,0 +1,3 @@
+# Pure Python stdlib only (no third-party dependencies required)
+# Tested on Python 3.9+ (Windows)
+python>=3.9
