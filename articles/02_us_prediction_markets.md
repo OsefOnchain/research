@@ -26,7 +26,7 @@ Polymarket US charges makers nothing and API takers `0.0695 × P × (1 - P)`, wi
 
 I pre-registered both main screens before collecting any study data and hash-locked them locally with SHA-256, backed by synthetic unit tests and independent raw-API spot checks. As with my on-chain work, those local hashes show the files haven't changed, not when they were written. From now on I'll commit hashes publicly before pulling data. The three quick pre-checks weren't pre-registered; they were exploratory live diagnostics meant to rule out dead ideas in minutes.
 
-![Table 1. Summary of US prediction-market screens and pre-checks](../figures/article2/s1_1_scorecard.png)
+![](../figures/article2/s1_1_scorecard.png)
 
 *I left out sports contracts everywhere because of active US state-level litigation, and nothing here used an exchange account or a live order.*
 
@@ -46,17 +46,17 @@ To pass, a cell had to clear 11.5% annualized ex-interest (15.0% counting Kalshi
 
 None of the 42 non-sports gating cells passed. 14 failed outright, 26 were inconclusive because they had too few fills or episodes, and 2 were inconclusive because one day produced over half the profit. None of the 21 descriptive macro, midterm, and sports cells passed either.
 
-![Static resting bids lost a median 4.85¢ within an hour of filling](../figures/article2/s2_1_pm1_adverse_selection.png)
+![](../figures/article2/s2_1_pm1_adverse_selection.png)
 
 Most of the damage came from informed traders picking off resting bids. Across the 34 measurable cells in multi-hour markets (31,228 fills), **31 of 34** had a negative 1-hour markout, meaning a fill was worth less an hour later than I paid for it. The median was **-4.85¢** per contract, and most mid-range cells (35–85¢) lost between 12¢ and 35¢ within an hour of filling.
 
-![All four leading favorite niches stayed below $500/mo](../figures/article2/s2_2_pm1_tail_capacity.png)
+![](../figures/article2/s2_2_pm1_tail_capacity.png)
 
 The few cells that still made money couldn't get enough fills to matter. Each contract ties up 85¢–99¢ of collateral while waiting for a 1¢ trade-through, and those were rare enough that peak deployed capital never went above **$7,520** in daily/weekly crypto favorites (95–99¢, +$193/month, 95% CI $78–$336) or $6,313 in politics & world favorites (95–99¢, +$218/month, 95% CI $94–$367).
 
 Those profits also rested on zero upsets in samples of just 33 to 35 filled markets. With no observed losses, the 95% upper bound on the true upset rate is still around **8–9%**, already above the break-even risk on a 92¢+ contract. When I tried a simple 1¢ bid improvement to win more fills, the daily/weekly crypto favorites (95–99¢) caught one tail upset and went from +31.3% (+$193/month) to **-49.8% annualized (-$300/month)**.
 
-![Table 2. Why the strongest Kalshi passive maker niches still didn't pass](../figures/article2/s2_3_pm1_top_cells.png)
+![](../figures/article2/s2_3_pm1_top_cells.png)
 
 A follow-up check on the raw database, which wasn't pre-registered, explained the remaining bright spots. I left two daily financials cells (85–95¢ and 95–99¢) out of Table 2 and the chart above because they are sampling-weight artifacts: only 6 and 4 markets filled out of 240 sampled events (61,485 eligible, a 256× inverse sampling weight that clipped 11 of 13 and 7 of 8 orders straight into the $50,000 cap), single days accounted for 53.4% and 72.0% of their weighted profit, and an unweighted check on the raw database came out flat (+0.13¢ YES, -0.30¢ NO). Most of short-horizon crypto's headline maker surplus (76%) came from 15-minute Bitcoin binaries that need dynamic, latency-sensitive quoting; static taker execution there came out at -0.94¢ net.
 
@@ -80,11 +80,11 @@ At 07:12 UTC on Dec 3—nearly seven hours before the scheduled 14:00 UTC finish
 
 Taking 13,446 markets that expired mid-window, like Spotify Wrapped, out of the denominator would have lifted sync to 85.36%. My pre-registration doesn't allow post-hoc denominator changes, so the formal verdict stays **invalid run (fail) — not re-powered**, and I treated it as a **practical kill**.
 
-![84,514 gross cross-venue crossings collapsed to zero capturable fills](../figures/article2/s3_1_pm2_attrition_funnel.png)
+![](../figures/article2/s3_1_pm2_attrition_funnel.png)
 
 I didn't re-run the 72-hour test because the economic signal over those 67.38 active hours was flat, even with Bitcoin volatility at its **96.7th percentile** (86.15% annualized vs. a 36.4% 90-day median). Of 1,069,327 valid paired snapshots, 84,514 had combined asks below $1.00, and not one became a capturable fill lasting 31 seconds. All nine pre-registered fee and capital models came out at $0/month, including the 70%-off API taker promo, pooled $50k, and $100k scaling.
 
-![94.2% of cross-venue crossings were under 3¢—too small to clear taker fees and lock-up](../figures/article2/s3_2_pm2_gross_buckets.png)
+![](../figures/article2/s3_2_pm2_gross_buckets.png)
 
 Of the 84,514 crossings, **79,608 (94.2%)** sat below 3¢, where two legs of quadratic taker fees plus settlement lock-up ate the whole spread. The other **4,906 (5.8%)** were 3¢ or wider, like US AAA gas minimum at 8¢ + 79¢ = 87¢, but the top of the book usually held just **0.01 to 0.02 contracts**, far short of my $1.00 minimum net profit.
 
@@ -104,7 +104,7 @@ The crypto check compared **585 live Kalshi Bitcoin and Ethereum strikes** (511 
 
 Kalshi's daily US retail gas market (`KXAAAGASD`) looked better on paper across **121 daily AAA prints** from July through November 2026. Next-day AAA changes tracked the prior 3-day drift (+0.622 correlation) and lagged 10-day RBOB gasoline futures (+0.413), yet trading out of sample against prior-day 18:00 UTC quotes (32 trades across 15 events) averaged **-11.62¢ per trade** (-22.42¢ excluding the top five trades, with only 5 of 15 events profitable). My read is that the books already price in same-day OPIS and GasBuddy station scrapes.
 
-![Kalshi Saturday books already slash implied volatility by a third](../figures/article2/s4_1_weekend_iv_priced.png)
+![](../figures/article2/s4_1_weekend_iv_priced.png)
 
 The weekend idea was the simplest. Realized Bitcoin volatility across 2025–2026 drops to **0.68×** weekday levels on weekends (32.1% vs. 47.3%, and 0.77× for Ethereum), but a single live Saturday snapshot on Nov 28, 2026 showed Kalshi's order books already slash implied volatility by roughly a third (34.7% vs. 54.4% on Friday for Bitcoin; 41.9% vs. 62.5% for Ethereum, with 1.0¢ spreads—slightly more than Ethereum realized vol fell).
 
@@ -119,5 +119,3 @@ I haven't tested anything that needs live authenticated accounts or low-latency 
 ### Reproducibility
 
 All published verdicts, pre-registrations, JSON outputs, spot checks, and SHA-256 checksums for this article live read-only in [OsefOnchain/research](https://github.com/OsefOnchain/research), alongside `verify_data_integrity.py` and the scripts that regenerate all five charts and two tables directly from the frozen data.
-
-*Next: Article 3 steps back from individual markets to look at the eight measurement traps that broke my earliest backtests—and the pre-freeze audits and 5-minute pre-checks I now use to catch false positives early.*

@@ -7,7 +7,7 @@ Strictly read-only empirical studies across on-chain DeFi/MEV, prediction market
 | # | Topic | Read | Reproducibility |
 |---|---|---|---|
 | 01 | On-chain MEV, lending liquidations & live CEX–DEX | [Substack](https://osef3.substack.com/p/chasing-uncontested-on-chain-edge) · [Markdown](./articles/01_onchain_mev_liquidations.md) | [Data (`04a`–`10`)](./data/tracks/) · [Charts](./scripts/generate_article1_charts.py) · [Tables](./scripts/generate_article1_tables.py) · [Figures](./figures/) |
-| 02 | US-regulated prediction markets (Kalshi & Polymarket US) | [Markdown](./articles/02_us_prediction_markets.md) | [Data (`11`, `13`)](./data/tracks/) · [Charts](./scripts/generate_article2_charts.py) · [Tables](./scripts/generate_article2_tables.py) · [Figures](./figures/article2/) |
+| 02 | US-regulated prediction markets (Kalshi & Polymarket US) | [Substack](https://osef3.substack.com/p/are-newly-regulated-us-prediction) · [Markdown](./articles/02_us_prediction_markets.md) | [Data (`11`, `13`)](./data/tracks/) · [Charts](./scripts/generate_article2_charts.py) · [Tables](./scripts/generate_article2_tables.py) · [Figures](./figures/article2/) |
 
 *Additional studies (forensic measurement methodology and event-driven equities) will be added here as they are published.*
 
