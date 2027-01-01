@@ -12,9 +12,9 @@ I wanted to know whether an independent trader with no exchange privileges, no c
 
 > **Short version**
 >
-> - Across **26,832 matched settled Kalshi markets** over 60 days, makers as a group did finish ahead of takers, which reproduces the familiar favorite–longshot surplus. Once I modeled realistic static resting quotes with full collateral lock-up, though, **0 of 42** non-sports cells (one category × one price bucket) passed: 14 failed, 26 were thin-sample inconclusive, and 2 were single-day concentrated. Resting bids lost a median **4.85¢** within an hour of being filled (31 of 34 measurable cells were negative). The two best-sampled favorite niches (35 and 33 filled markets) had 95% CIs of $78–$336 and $94–$367/month, and one flipped to **-$300/month** (-49.8% annualized) when a 1¢ bid improvement caught a single tail upset.
+> - Across 26,832 settled Kalshi markets over 60 days, I simulated leaving bids at the best price with a $50,000 cap. Of 42 non-sports category-and-price cells, none passed: 14 failed and 28 were inconclusive. In the median cell, a filled bid was worth 4.85¢ less per contract an hour later. The two best-sampled niches with clearly positive results made about $200 a month each, below my $500 floor.
 > - I logged **1,069,327 valid paired snapshots** across **258 rule-identical non-sports contracts** while Bitcoin volatility sat at its 96.7th percentile. In **84,514** of them, buying both sides cost less than $1.00 before fees, but **zero** produced a capturable fill that lasted at least 31 seconds. That's $0/month under all nine fee and capital models, including Polymarket US's 70%-off API taker promo. A host network outage cut active runtime to 67.38 hours (out of 70.77 wall-clock hours), so the formal verdict is **invalid run (fail) — not re-powered**, and I treated it as a **practical kill**.
-> - Three quick live pre-checks ruled out the next most common ideas before I wrote any pre-registration. **0 of 511** Kalshi daily/weekly crypto strikes cleared a 3¢ net taker edge against Deribit options. A lagged AAA gas model averaged **-11.62¢ per trade** out of sample even though the lag looked strong in the physical data. Kalshi's Saturday strike books already cut implied volatility by roughly a third, matching or slightly exceeding the drop in weekend realized moves.
+> - Three quick live pre-checks ruled out the next most common ideas before I wrote any pre-registration. **0 of 511** Kalshi daily/weekly crypto strikes cleared a 3¢ net taker edge against Deribit options. A lagged AAA gas model averaged **-11.62¢ per trade** out of sample even though the lag looked strong in the physical data. On the one Saturday I checked, Kalshi had already cut implied volatility by about a third, at least as much as realized volatility usually falls on weekends.
 
 ---
 
@@ -28,7 +28,7 @@ I pre-registered both main screens before collecting any study data and hash-loc
 
 ![](../figures/article2/s1_1_scorecard.png)
 
-*I left out sports contracts everywhere because of active US state-level litigation, and nothing here used an exchange account or a live order.*
+*Sports contracts didn't count toward any verdict because of active US state-level litigation; they appear only as a comparison group in the Kalshi study. Nothing here used an exchange account or a live order.*
 
 ---
 
@@ -38,9 +38,13 @@ The first pre-registered study (PM-1) tested static passive market making on Kal
 
 With daily stratified sampling across nine categories, I pulled **26,832 settled binary markets** from 2,932 sampled events (1,440 in the six non-sports categories that decided the verdict) and **3,628,291 raw prints**. The pull passed 100% volume-completeness checks and a 5-for-5 raw-API spot check.
 
-I ran two versions side by side across seven price buckets, from 1–5¢ up to 95–99¢. The first (H1) is the standard academic view: add up the settlement P&L of every maker fill. Across all nine categories, makers came out **$804.4M** ahead in weighted net P&L while takers were down $1,210.9M, and the strongest maker calibration gaps sat in the 85–99¢ favorite buckets.
+I ran two versions side by side across seven price buckets, from 1–5¢ up to 95–99¢. The first (H1) is the standard academic view: add up the settlement P&L of every maker fill.
 
-The second version (H2) asked whether a trader without co-location could actually collect that surplus with $50,000. At scheduled checkpoints before close, the simulator joined the best bid from the candlestick data, but only if more than 200 contracts had already traded. It locked the full collateral from placement until cancel or settlement, and it only counted a fill when a later non-block trade went through my limit by at least 1¢ (capped at 25% of that print).
+Scaled up from my sample to every eligible event, makers finished $804.4M ahead. I wouldn't lean on that total: sports supplied $694.2M of it, and a single match drove most of the sports result. The pattern was more consistent at 95–99¢, where makers' 95% range was above zero in four of the six non-sports categories.
+
+The second version (H2) asked whether a trader without co-location could actually collect that surplus with $50,000. At scheduled checkpoints before close, the simulator joined the best bid from the candlestick data, but only if at least 200 contracts had already traded. Each order was capped at $250 and each event at $1,000.
+
+It locked the full collateral from placement until cancel or settlement. A fill counted only when a later non-block trade went through my limit by at least 1¢ (capped at 25% of that print), so by design every fill starts with the price at least 1¢ against me.
 
 To pass, a cell had to clear 11.5% annualized ex-interest (15.0% counting Kalshi's 3.50% APY), make at least **$500/month**, stay positive in both 30-day halves, get no more than 50% of its profit from one day, and survive the multiple-testing adjustment.
 
@@ -48,17 +52,21 @@ None of the 42 non-sports gating cells passed. 14 failed outright, 26 were incon
 
 ![](../figures/article2/s2_1_pm1_adverse_selection.png)
 
-Most of the damage came from informed traders picking off resting bids. Across the 34 measurable cells in multi-hour markets (31,228 fills), **31 of 34** had a negative 1-hour markout, meaning a fill was worth less an hour later than I paid for it. The median was **-4.85¢** per contract, and most mid-range cells (35–85¢) lost between 12¢ and 35¢ within an hour of filling.
+Most of the damage came from informed traders picking off resting bids. Across the 34 measurable cells in multi-hour markets (31,228 fills), **31 of 34** had a negative 1-hour markout, meaning a fill was worth less an hour later than I paid for it. The median cell lost **4.85¢** per contract, and most mid-range cells (35–85¢) lost between 12¢ and 35¢ within an hour of filling.
+
+The chart and table below cover the gating cells whose 95% range stayed above zero, apart from two daily financials cells I explain afterward. Four others showed a profit, but their ranges included zero. The best sampled was weather at 85–95¢: +$2,694 a month on the $50,000 cap across 76 filled markets, with a 95% range of -$6,939 to +$10,665.
 
 ![](../figures/article2/s2_2_pm1_tail_capacity.png)
 
-The few cells that still made money couldn't get enough fills to matter. Each contract ties up 85¢–99¢ of collateral while waiting for a 1¢ trade-through, and those were rare enough that peak deployed capital never went above **$7,520** in daily/weekly crypto favorites (95–99¢, +$193/month, 95% CI $78–$336) or $6,313 in politics & world favorites (95–99¢, +$218/month, 95% CI $94–$367).
+These cells couldn't get enough fills to matter. Each contract ties up 85¢–99¢ of collateral while waiting for a 1¢ trade-through, and those were rare enough that peak deployed capital never went above **$7,520** in daily/weekly crypto favorites (95–99¢, +$193/month, 95% CI $78–$336) or $6,313 in politics & world favorites (95–99¢, +$218/month, 95% CI $94–$367).
 
 Those profits also rested on zero upsets in samples of just 33 to 35 filled markets. With no observed losses, the 95% upper bound on the true upset rate is still around **8–9%**, already above the break-even risk on a 92¢+ contract. When I tried a simple 1¢ bid improvement to win more fills, the daily/weekly crypto favorites (95–99¢) caught one tail upset and went from +31.3% (+$193/month) to **-49.8% annualized (-$300/month)**.
 
 ![](../figures/article2/s2_3_pm1_top_cells.png)
 
-A follow-up check on the raw database, which wasn't pre-registered, explained the remaining bright spots. I left two daily financials cells (85–95¢ and 95–99¢) out of Table 2 and the chart above because they are sampling-weight artifacts: only 6 and 4 markets filled out of 240 sampled events (61,485 eligible, a 256× inverse sampling weight that clipped 11 of 13 and 7 of 8 orders straight into the $50,000 cap), single days accounted for 53.4% and 72.0% of their weighted profit, and an unweighted check on the raw database came out flat (+0.13¢ YES, -0.30¢ NO). Most of short-horizon crypto's headline maker surplus (76%) came from 15-minute Bitcoin binaries that need dynamic, latency-sensitive quoting; static taker execution there came out at -0.94¢ net.
+I left two profitable-looking cells, daily financials at 85–95¢ and 95–99¢, out of the table and chart above. Only 6 and 4 of their markets filled. Each sampled event stood in for about 256 eligible events, which pushed most orders straight into the $50,000 cap, and a single day made more than half of each cell's profit. Without that scaling, daily financials at 65–95¢ came out flat.
+
+Short-horizon crypto looked good for makers too, but 76% of that surplus came from 15-minute Bitcoin contracts (21 markets), where quotes need constant, fast updates. Simply taking the posted price there lost 0.94¢ per contract after fees. I ran both of these checks afterward, so neither was pre-registered.
 
 PM-1 is **closed — no pass**, and I've retired static passive market making on Kalshi.
 
@@ -66,19 +74,21 @@ PM-1 is **closed — no pass**, and I've retired static passive market making on
 
 ## 3. Cross-venue taker arbitrage: Kalshi vs. Polymarket US
 
-Resting quotes get picked off without co-location, so for the second study (PM-2) I switched to taking liquidity across venues. If retail flow pushes the opposite-side asks on Kalshi and Polymarket US below $1.00 by more than both taker fees plus a 15% annualized hurdle for the locked-up cash, buying both legs locks in a fixed settlement payout across two separate CFTC-regulated exchanges.
+Resting quotes get picked off without co-location, so for the second study (PM-2) I switched to taking liquidity across venues. If retail flow pushes the combined price of opposite sides on Kalshi and Polymarket US below $1.00 by more than both taker fees plus a 15% annualized hurdle for the locked-up cash, buying both legs locks in a fixed settlement payout across two separate CFTC-regulated exchanges.
 
-Before looking at any prices, I matched **302 non-sports contracts** across the two platforms. Of those, 258 were rule-identical, spread across 23 event groups such as December Fed decisions, Spotify Wrapped, TIME Person of the Year, Bitcoin's 2026 highs and lows, US AAA gas, the Oscars, and the French presidential election. The other 44, in 3 groups, had subtle rule differences (a 20% trimmed mean vs. a simple average for BTC prices, for example), and I kept them to measure priced basis risk. I threw out the usual false positives up front, like Bloomberg vs. Forbes net worth or announced vs. actual departures.
+Before looking at any prices, I matched 302 non-sports contracts across the two platforms. Of those, 258 had identical rules, in 23 event groups such as December Fed decisions, the Oscars, and US AAA gas prices.
+
+The other 44, in 3 groups, looked alike but had slightly different settlement rules, such as a 20% trimmed mean versus a simple average of Bitcoin prices. I tracked them separately to see whether the market priced in that difference. I threw out obvious mismatches up front, like Bloomberg versus Forbes net worth.
 
 Polymarket US's public order-book endpoint enforces a 30-second CDN cache (`Cache-Control: max-age=30`), while sub-second WebSockets require authenticated accounts. To stay read-only and keyless, I polled the hottest contracts (Tier A) every 31.2 seconds and the rest (Tier B) every 62.4 seconds from a US host between Nov 30 and Dec 3, 2026. I dropped any snapshot where the two venues were more than 250 ms out of sync, the round trip took over 500 ms, or the CDN cache was stale.
 
-At 07:12 UTC on Dec 3—nearly seven hours before the scheduled 14:00 UTC finish—the host's network interface dropped DHCP for 3.40 hours. Logging later stopped at 12:46 UTC (70.77 wall-clock hours), leaving **67.38 active hours**. The logger had recorded **zero HTTP 429 or 5xx errors** across **1,448,541** polls, but the outage still broke three of the four pre-registered validity gates:
+At 07:12 UTC on Dec 3—nearly seven hours before the scheduled 14:00 UTC finish—the host's network interface dropped DHCP for 3.40 hours. Logging later stopped at 12:46 UTC (70.77 wall-clock hours), leaving **67.38 active hours**. The logger recorded zero HTTP 429 or 5xx errors across 1,448,541 polls, but the run still failed three of its four pre-registered validity gates:
 
-- active duration: **67.38 hours** (needed ≥ 71.50h)
-- Tier-A coverage: **90.50%** (needed ≥ 95.0%)
-- sync/freshness: **84.56%** (needed ≥ 85.0%; Tier B passed at **90.82%** vs. ≥ 90.0%)
+- active duration: 67.38 hours (needed ≥ 71.50)
+- polling coverage: 90.50% on Tier A (needed ≥ 95.0%), though Tier B passed at 90.82% (needed ≥ 90.0%)
+- sync/freshness: 84.56% (needed ≥ 85.0%)
 
-Taking 13,446 markets that expired mid-window, like Spotify Wrapped, out of the denominator would have lifted sync to 85.36%. My pre-registration doesn't allow post-hoc denominator changes, so the formal verdict stays **invalid run (fail) — not re-powered**, and I treated it as a **practical kill**.
+The outage and early stop cost the run its first two gates. The third failed mostly because Polymarket US returned stale cached books, which made up 207,514 of the 223,619 rejected polls. Dropping 13,446 polls of markets that had already expired, like Spotify Wrapped, would have lifted sync to 85.36%. My pre-registration doesn't allow post-hoc denominator changes, so the formal verdict stays **invalid run (fail) — not re-powered**, and I treated it as a **practical kill**.
 
 ![](../figures/article2/s3_1_pm2_attrition_funnel.png)
 
@@ -88,11 +98,11 @@ I didn't re-run the 72-hour test because the economic signal over those 67.38 ac
 
 Of the 84,514 crossings, **79,608 (94.2%)** sat below 3¢, where two legs of quadratic taker fees plus settlement lock-up ate the whole spread. The other **4,906 (5.8%)** were 3¢ or wider, like US AAA gas minimum at 8¢ + 79¢ = 87¢, but the top of the book usually held just **0.01 to 0.02 contracts**, far short of my $1.00 minimum net profit.
 
-Only two snapshots cleared fees, lock-up, and the $1.00 floor, both on US Measles > 7,500: 48 contracts for $1.32 net at 88¢ + 8¢, and 19 contracts for $1.00 net ($1.0018 exactly) at 84¢ + 8¢. Both were gone by the next 31-second poll, and on the first one Polymarket US's ask had moved **+2.44¢** against me.
+Only two snapshots cleared fees, lock-up, and the $1.00 floor, both on US Measles > 7,500: 48 contracts for $1.32 net and 19 contracts for $1.00 net, at best asks of 88¢ + 8¢ and 84¢ + 8¢. Neither lasted to a second valid poll, and in one case Polymarket US's ask had moved 2.44¢ against me.
 
-The pipeline passed its positive controls. A 5-contract raw-API spot check on December Fed markets matched 5/5. The 44 ambiguous contracts, which didn't count toward the verdict, logged two hurdle-positive snapshots (0.0013% vs. 0.0002% on identical pairs) and produced one real 31-second flow fill compared with zero on identical pairs. An intra-Kalshi basket check logged 28 small sum violations on the 28-leg Bitcoin year-end set, peaking at $0.98 net on $99.02 cost, which isn't something you can act on with 28 legs to fill. A follow-up check found the 37.5% empty-leg rate came roughly evenly from empty YES-bid ladders on longshot candidates (34.0% on Polymarket US NO vs. 39.6% on Kalshi NO, ruling out a one-sided parsing gap).
+An independent pull of 5 December Fed contracts from both APIs matched my calculations on all 5. The 44 near-match contracts, which didn't count toward the verdict, cleared my profit hurdle about seven times as often as the identical ones, though that rests on two snapshots in each group. They also produced the study's only fill that lasted to a second poll.
 
-*Scope boundary:* This screen kills keyless ≥ 31s taker arbitrage on non-sports pairs. Sub-31s authenticated WebSocket execution, sports contracts, dynamic market making, and major scheduled catalysts such as FOMC decision day remain untested.
+*Scope boundary:* This screen kills keyless ≥ 31s taker arbitrage on non-sports pairs. On the slower tier, gaps of under about a minute could have slipped between polls. Sub-31s authenticated WebSocket execution, sports contracts, dynamic market making, and major scheduled catalysts such as FOMC decision day remain untested.
 
 ---
 
@@ -100,22 +110,24 @@ The pipeline passed its positive controls. A 5-contract raw-API spot check on De
 
 That left a few cheaper ideas, each a bet that an outside pricing model or a calendar quirk still left takers some edge on Kalshi and Polymarket US. I gave each a quick live pre-check, and all three were **ruled out** before earning a full pre-registration.
 
-The crypto check compared **585 live Kalshi Bitcoin and Ethereum strikes** (511 daily/weekly expirations from 2 hours to 7 days) and **45 Polymarket US Bitcoin markets** against Deribit's live skew-adjusted digital and barrier option surfaces. Of the daily/weekly strikes, **0 of 511** offered at least 3¢ of net taker edge; the median absolute gap between Deribit fair value and Kalshi's mid-price was just **0.5¢** against a **1.0¢** median spread, while Polymarket US's year-end barrier quotes carried only $4–$8 of top-of-book depth.
+The crypto check compared **585 live Kalshi Bitcoin and Ethereum strikes** (511 of them daily or weekly contracts from 2 hours to 7 days) and **45 Polymarket US Bitcoin markets** against Deribit's live skew-adjusted digital and barrier option surfaces. Of the daily/weekly strikes, **0 of 511** offered at least 3¢ of net taker edge; the median absolute gap between Deribit fair value and Kalshi's mid-price was just **0.5¢** against a **1.0¢** median spread, while Polymarket US's year-end barrier quotes carried only $4–$8 of top-of-book depth.
 
 Kalshi's daily US retail gas market (`KXAAAGASD`) looked better on paper across **121 daily AAA prints** from July through November 2026. Next-day AAA changes tracked the prior 3-day drift (+0.622 correlation) and lagged 10-day RBOB gasoline futures (+0.413), yet trading out of sample against prior-day 18:00 UTC quotes (32 trades across 15 events) averaged **-11.62¢ per trade** (-22.42¢ excluding the top five trades, with only 5 of 15 events profitable). My read is that the books already price in same-day OPIS and GasBuddy station scrapes.
 
 ![](../figures/article2/s4_1_weekend_iv_priced.png)
 
-The weekend idea was the simplest. Realized Bitcoin volatility across 2025–2026 drops to **0.68×** weekday levels on weekends (32.1% vs. 47.3%, and 0.77× for Ethereum), but a single live Saturday snapshot on Nov 28, 2026 showed Kalshi's order books already slash implied volatility by roughly a third (34.7% vs. 54.4% on Friday for Bitcoin; 41.9% vs. 62.5% for Ethereum, with 1.0¢ spreads—slightly more than Ethereum realized vol fell).
+The weekend idea was the simplest. Across 2025–2026, realized volatility on weekends ran 32% below weekday levels for Bitcoin and 23% below for Ethereum. On one live snapshot, Saturday of Thanksgiving weekend (Nov 28, 2026), Kalshi's order books had already cut implied volatility by more than that: 36% for Bitcoin and 33% for Ethereum, compared with Friday, at 1.0¢ spreads. One holiday weekend can't show that this happens every week.
 
 ---
 
 ## Closing thoughts
 
-Across 26,832 settled Kalshi markets, 1.45 million live cross-venue polls, and three live pricing checks, newly regulated US prediction markets behaved much like mature electronic derivatives venues. Aggregate maker surplus on Kalshi is real on paper, yet static passive quotes lose to informed flow in mid-range contracts and run into rare-fill capacity limits and tail-upset risk in deep favorites. Cross-venue spreads between Kalshi and Polymarket US either sit inside two legs of quadratic taker fees or disappear before my next 31-second poll.
+Across 26,832 settled Kalshi markets, 1.45 million live cross-venue polls, and three live pricing checks, newly regulated US prediction markets behaved much like mature electronic derivatives venues. Makers do come out ahead on paper in most 95–99¢ categories, yet static passive quotes lose to informed flow in mid-range contracts and run into rare-fill capacity limits and tail-upset risk in deep favorites. Cross-venue spreads between Kalshi and Polymarket US either sit inside two legs of quadratic taker fees or disappear before my next 31-second poll.
 
-I haven't tested anything that needs live authenticated accounts or low-latency infrastructure: sub-31s WebSocket execution across venues, dynamic quoting around scheduled macro releases, and sports markets. Within what I did test (read-only, a $50,000 cap, no co-location), I didn't find a repeatable steady-state edge on either venue.
+I haven't tested sub-31s execution across venues or dynamic quoting around scheduled macro releases, which need live accounts or low-latency infrastructure, and I only looked at sports as a comparison group. Within what I did test (read-only, a $50,000 cap, no co-location), I didn't find a repeatable steady-state edge on either venue.
 
 ### Reproducibility
 
 All published verdicts, pre-registrations, JSON outputs, spot checks, and SHA-256 checksums for this article live read-only in [OsefOnchain/research](https://github.com/OsefOnchain/research), alongside `verify_data_integrity.py` and the scripts that regenerate all five charts and two tables directly from the frozen data.
+
+*Correction, Dec 31, 2026: The original said sports were left out everywhere and quoted an $804.4M maker surplus without noting that most of it came from sports. It also blamed a network outage for a validity gate that failed for another reason. No verdict changed.*

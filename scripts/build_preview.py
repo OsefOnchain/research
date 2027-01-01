@@ -141,7 +141,7 @@ def markdown_to_html(md_text: str) -> tuple[str, str, str]:
             out.append(
                 f'<figure class="article-figure">'
                 f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(alt, quote=True)}" loading="lazy" onclick="openLightbox(this.src, this.alt)">'
-                f'<figcaption>{html.escape(alt)} <span class="zoom-hint">(click to zoom)</span></figcaption>'
+                f'<figcaption><span class="zoom-hint">(click to zoom)</span></figcaption>'
                 f"</figure>"
             )
             i += 1

@@ -208,7 +208,7 @@ def make_s1_1_scorecard() -> None:
         [
             "Kalshi static passive market making",
             "60 days (Sep 21–Nov 19, 2026), 26,832 settled single-outcome markets, 9 categories",
-            "0/42 non-sports cells passed (14 failed, 26 thin, 2 single-day); 31/34 negative 1-hour markout (median −4.85¢); two best-sampled favorite CIs $78–$336 and $94–$367/mo",
+            "0/42 non-sports cells passed (14 failed, 26 thin, 2 single-day); 31/34 negative 1-hour markout (median cell −4.85¢); top positive-CI favorite CIs $78–$336 and $94–$367/mo",
             "Closed — no pass",
         ],
         [
